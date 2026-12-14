@@ -9,6 +9,7 @@ Outils pour l'aide à la réalisation du rapport de stage d'observation de 3e (C
   - `MODELE_Rapport_de_stage_Word.dotx` (Word)
   - `MODELE_Rapport_de_stage_LibreOffice.ott` (LibreOffice, OpenOffice)
   - `MODELE_Rapport_de_stage_Pages.docx` (à ouvrir dans Pages)
+- `carnet/` : le carnet de stage. `carnet/index.html` est la version à remplir sur téléphone (notes enregistrées sur l'appareil, sauvegarde en fichier, export en texte) ; `Carnet_de_stage_3e.pdf` est la version papier à imprimer. Adresse : `https://mmeguyot.github.io/rapport-stage-3e/carnet/`.
 - `outils/` : les scripts qui fabriquent les modèles (à utiliser seulement pour les modifier).
 
 ## Mise en ligne

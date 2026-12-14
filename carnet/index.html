@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carnet de stage">
+<title>Mon carnet de stage</title>
+<meta name="claude:search" content="Carnet de stage numérique pour élèves de 3e, à remplir sur téléphone pendant le stage d'observation. On y tape ses notes par rubrique : avant le stage, l'entreprise, l'interview du professionnel, un journal de bord jour par jour, le bilan, le lexique et les remerciements. Les notes s'enregistrent sur le téléphone, peuvent être sauvegardées dans un fichier et copiées pour rédiger le rapport.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0f172a);--card:light-dark(#fff,#1e293b);--ink:light-dark(#1e293b,#e2e8f0);--mut:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#334155);--blue:light-dark(#2563eb,#60a5fa);--blue2:light-dark(#eff6ff,#172554);--vio:light-dark(#7c3aed,#a78bfa);--vio2:light-dark(#f5f3ff,#2e1065);--ok:light-dark(#15803d,#4ade80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;padding:8px 16px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:800}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar h1{margin:0;font-size:20px;font-weight:800;color:var(--blue);line-height:1.1}
+#saved{font:12px "Space Mono",monospace;color:var(--mut);text-align:right}
+#saved.on{color:var(--ok)}
+nav{max-width:760px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scroll-snap-type:x proximity;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+nav a.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+nav a i{font-style:normal;font:11px "Space Mono",monospace;opacity:.8}
+nav a.done i{color:var(--ok)}nav a.cur i{color:#fff}
+</style>
+<div class="top">
+  <div class="bar"><h1>Mon carnet de stage</h1><div id="saved" role="status">Notes sur cet appareil</div></div>
+  <nav id="nav" aria-label="Rubriques"></nav>
+</div>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.head{border-bottom:4px solid var(--blue);padding-bottom:10px;margin-bottom:16px}
+.head h2{margin:0;color:var(--blue);font-size:clamp(26px,7vw,34px);line-height:1.1;font-weight:800}
+.head p{margin:4px 0 0;color:var(--vio);font-weight:700}
+.rap{display:inline-block;margin-top:8px;font:12px "Space Mono",monospace;color:var(--mut)}
+.rap b{font-family:Nunito,sans-serif;color:var(--vio);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.card h3{margin:0 0 8px;color:var(--vio);font-size:17px}
+label.f{display:block;margin:0 0 14px}
+label.f:last-child{margin-bottom:0}
+.lb{display:block;font-weight:800}
+.hi{display:block;color:var(--mut);font-size:14px;font-style:italic;margin-bottom:4px}
+input[type=text],textarea{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:light-dark(#fff,#0f172a)}
+textarea{min-height:96px;resize:vertical;line-height:1.45;overflow:hidden}
+input[type=text]{min-height:44px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 14px}
+.checks{list-style:none;margin:0;padding:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+.checks input{width:22px;height:22px;flex:none;accent-color:var(--vio);margin-top:1px}
+.note{background:var(--vio2);border-color:transparent}
+.note p{margin:0}
+.mood{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.mood label{flex:1 1 auto;text-align:center}
+.mood input{position:absolute;opacity:0;width:1px;height:1px}
+.mood span{display:block;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}
+.mood input:checked+span{background:var(--vio);border-color:var(--vio);color:#fff}
+.mood input:focus-visible+span{outline:3px solid var(--vio);outline-offset:2px}
+.row{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;position:relative}
+.row .del{position:absolute;top:6px;right:6px;min-height:36px;padding:4px 10px;font-size:13px;background:transparent;color:var(--mut);border:1px solid var(--line)}
+.row label.f{margin-bottom:8px}
+.row .n{font:12px "Space Mono",monospace;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pn button{flex:1}
+.tips li{margin:4px 0}
+.act{display:grid;gap:10px}
+.act button{width:100%}
+.act .hi{margin:-4px 0 6px}
+#msg{min-height:1.5em;font-weight:700;color:var(--vio);margin-top:10px}
+.ask{display:none;gap:10px;margin-top:10px}
+.ask.show{display:flex}
+.danger{background:#dc2626;border-color:#dc2626}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:2px solid var(--blue);color:var(--blue);font-weight:800;text-decoration:none}
+footer{max-width:760px;margin:0 auto;padding:0 16px 30px;font:12px "Space Mono",monospace;color:var(--mut)}
+</style>
+<main id="main"></main>
+<footer>Carnet de stage · 3e · Collège Notre-Dame · 2026-2027 · Tes notes restent sur ton appareil : rien n'est envoyé sur internet.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='carnet-stage-3e-v1';
+const T=(id,label,ph='')=>({t:'text',id,label,ph});
+const A=(id,label,hint='')=>({t:'area',id,label,hint});
+const C=(id,title,items)=>({t:'checks',id,title,items});
+const N=(title,html)=>({t:'note',title,html});
+const ROWS=(id,title,hint,cols,add)=>({t:'rows',id,title,hint,cols,add});
+
+const DAY=d=>({id:'jour'+d,nav:'Jour '+d,title:'Journal — jour '+d,sub:'À remplir le jour même, avant de partir ou le soir',rap:'Partie 3 : déroulement du stage',items:[
+  {t:'grid',items:[T(`j${d}_date`,'Jour et date'),T(`j${d}_h`,'Horaires de la journée'),T(`j${d}_lieu`,'Lieu ou service')]},
+  A(`j${d}_obs`,"Ce que j'ai observé",'Les situations, les tâches des professionnels, qui faisait quoi.'),
+  A(`j${d}_fait`,"Ce que j'ai fait moi-même","Les tâches que l'on m'a confiées, comment je m'y suis pris."),
+  A(`j${d}_outils`,'Les outils, machines, logiciels ou matériels utilisés','Leur nom exact, à quoi ils servent.'),
+  A(`j${d}_pers`,"Les personnes que j'ai rencontrées","Nom, métier, ce qu'elles m'ont expliqué."),
+  A(`j${d}_appris`,"Ce que j'ai appris aujourd'hui"),
+  {t:'mood',id:`j${d}_mood`,label:'Mon ressenti de la journée',opts:['Super','Bien','Moyen','Difficile']},
+  A(`j${d}_res`,'Pourquoi ?','Ce qui t\'a plu ou gêné aujourd\'hui.')]});
+
+const SEC=[
+ {id:'accueil',nav:'Accueil',title:'Mon carnet de stage',sub:'Tout ce que je note ici me servira à écrire mon rapport.',items:[{t:'home'}]},
+ {id:'stage',nav:'Mon stage',title:'Mon stage',sub:'Les informations pratiques',rap:'Page de garde',items:[{t:'grid',items:[
+   T('nom','Prénom NOM'),T('classe','Classe','3e…'),T('ent','Entreprise'),T('adr','Adresse'),T('tut','Mon tuteur ou ma tutrice (nom, fonction)'),T('tutc','Téléphone ou courriel du tuteur'),T('dates','Dates du stage'),T('hor','Horaires')]}]},
+ {id:'avant',nav:'Avant le stage',title:'Avant le stage',sub:'À remplir avant ton premier jour',rap:'Introduction',items:[
+   A('av_pq','Pourquoi ai-je choisi ce stage ?',"Quel lien avec mon projet d'orientation, un métier qui m'attire, une passion ?"),
+   A('av_comment','Comment ai-je trouvé ce stage ?',"Qui m'a aidé ? Combien d'entreprises ai-je contactées, et comment (téléphone, courriel, visite) ?"),
+   A('av_diff','Quelles difficultés ai-je rencontrées pour le trouver ?','Refus, absence de réponse, délais…'),
+   A('av_contact',"Comment s'est passé mon premier contact avec l'entreprise ?",'Avec qui ? Par quel moyen ? Mes impressions ?'),
+   A('av_attentes',"Qu'est-ce que j'attends de ce stage ?","Ce que j'espère voir, apprendre, faire. Mes craintes éventuelles.")]},
+ {id:'entreprise',nav:"L'entreprise",title:"L'entreprise",sub:'Son identité, son histoire, son organisation',rap:"Partie 1 : présentation de l'entreprise",items:[
+   {t:'grid',title:'Identité',items:[T('e_nom',"Nom de l'entreprise"),T('e_site','Site internet'),T('e_adr','Adresse'),T('e_forme','Forme','magasin, usine, service public, association…')]},
+   A('e_crea','Date de création et fondateur',"Qui a créé l'entreprise, et quand ?"),
+   A('e_hist',"Histoire de l'entreprise",'Déménagements, agrandissements, rachats, nouveaux produits…'),
+   A('e_groupe',"Fait-elle partie d'un groupe, d'un réseau, d'une franchise ?"),
+   A('e_act',"Son cœur d'activité","Ce qu'elle fabrique, vend ou propose. Ses principaux produits ou services."),
+   A('e_clients','Ses clients et ses concurrents',"Pour qui travaille-t-elle ? Qui fait la même chose qu'elle ?"),
+   A('e_orga',"L'organisation des services",'Les services ou les postes, qui dirige quoi, et où tu étais placé(e).'),
+   {t:'grid',items:[T('e_eff','Nombre de salariés'),T('e_effs','Nombre de salariés dans mon service')]},
+   A('e_loc',"Où se trouve l'entreprise ?",'Ville, quartier, zone d\'activité. Pourquoi est-elle installée à cet endroit ?'),
+   A('e_autres','Autres informations utiles',"Horaires d'ouverture, chiffres importants, projets, actualité de l'entreprise…")]},
+ {id:'recup',nav:'À récupérer',title:'À récupérer pendant le stage',sub:'Coche au fur et à mesure',rap:'Illustrations et annexes',items:[
+   C('r_docs','Documents et illustrations',["Le logo de l'entreprise",'Une plaquette, un flyer ou un catalogue (pour les annexes facultatives)','Des photos du lieu, du matériel, des produits']),
+   N('Avant de prendre une photo',"<p>Demande toujours l'autorisation. Certaines entreprises interdisent les photos (secret, sécurité, clients). Ne photographie jamais une personne sans son accord.</p>"),
+   ROWS('r_photos','Mes photos',"Note ce que montre chaque photo : ce sera le début de sa légende dans ton rapport.",[{k:'quoi',l:'Ce que montre la photo'},{k:'qui',l:'Autorisée par'}],'Ajouter une photo'),
+   C('r_fiche',"La fiche d'évaluation",["J'ai remis la fiche d'évaluation à mon tuteur dès le premier jour","Je l'ai récupérée complétée et signée le dernier jour","Je la scannerai pour l'annexe obligatoire de mon rapport"])]},
+ {id:'interview',nav:'Interview',title:'Interview du professionnel',sub:'Pose ces questions à ton tuteur ou à ta tutrice',rap:'Partie 2 : présentation du métier',items:[
+   {t:'grid',items:[T('i_nom','Nom et prénom'),T('i_metier','Intitulé exact du métier')]},
+   A('i_taches','Quelles sont vos fonctions et vos tâches de tous les jours ?','Demande-lui de décrire une journée type.'),
+   A('i_comp','Quelles compétences faut-il pour exercer ce métier ?','Savoir-faire techniques, outils ou logiciels à maîtriser.'),
+   A('i_form',"Quelle formation avez-vous suivie ? Quelle formation faut-il aujourd'hui ?",'Diplômes, études, durée, établissements, parcours personnel.'),
+   A('i_depuis',"Depuis quand faites-vous ce métier ? Qu'avez-vous fait avant ?"),
+   A('i_qual','Quelles qualités faut-il pour ce métier ?','Patience, rigueur, sens du contact, résistance physique…'),
+   A('i_motiv',"Qu'est-ce qui vous plaît dans ce métier ? Pourquoi l'avez-vous choisi ?",'Ses motivations.'),
+   A('i_contr','Quelles sont les contraintes ou la pénibilité du métier ?','Horaires, déplacements, efforts physiques, stress, risques…'),
+   A('i_evol','Comment ce métier évolue-t-il ?','Nouvelles machines, numérique, nouvelles règles…'),
+   A('i_cons','Quels conseils donneriez-vous à un jeune qui veut faire ce métier ?'),
+   A('i_perso','Mes questions personnelles',"Les questions que j'ai envie de poser, et les réponses.")]},
+ DAY(1),DAY(2),DAY(3),DAY(4),DAY(5),
+ {id:'bilan',nav:'Mon bilan',title:'Mon bilan',sub:'À remplir à la fin du stage',rap:'Conclusion',items:[
+   A('b_pos','Les points positifs',"Ce qui m'a plu, ce que j'ai réussi."),
+   A('b_neg','Les points négatifs',"Ce qui m'a déplu ou m'a paru difficile."),
+   A('b_ecart',"Ce que j'attendais avant le stage, et ce que j'ai vraiment vécu","Relis la rubrique « Avant le stage » : qu'est-ce qui était différent ?"),
+   A('b_monde','Ma vision du monde du travail après ce stage','Horaires, règles, travail en équipe, relations avec les clients ou les collègues…'),
+   A('b_moi',"Ce métier me correspond-il ? Mon regard a-t-il changé ?","Mes qualités, mes goûts, mon projet d'orientation.")]},
+ {id:'mots',nav:'Mots et mercis',title:'Mes mots nouveaux · Mes remerciements',sub:'Le vocabulaire du métier et les personnes à remercier',rap:'Lexique · Remerciements',items:[
+   ROWS('m_lex','Mes mots nouveaux',"Termes techniques, jargon, sigles : note le mot et demande ce qu'il veut dire.",[{k:'mot',l:'Mot ou sigle'},{k:'def',l:"Ce qu'il veut dire"}],'Ajouter un mot'),
+   ROWS('m_merci','Les personnes à remercier',"Celle qui t'a aidé à trouver le stage, ton tuteur, les professionnels rencontrés, la personne qui relira ton rapport.",[{k:'nom',l:'Nom'},{k:'fonc',l:'Fonction'},{k:'pq',l:'Pourquoi je la remercie'}],'Ajouter une personne')]},
+ {id:'fin',nav:'Avant de partir',title:'Avant de partir · Après le stage',sub:'Pour ne rien oublier',rap:'Rendu du rapport',items:[
+   C('f_der','Le dernier jour',["J'ai récupéré la fiche d'évaluation complétée et signée","J'ai les documents et les photos dont j'ai besoin","J'ai noté les coordonnées de mon tuteur pour lui envoyer mes remerciements","J'ai demandé à mon tuteur s'il accepte de relire mon rapport","J'ai remercié l'équipe avant de partir"]),
+   C('f_apres','Après le stage',["J'envoie une lettre ou un courriel de remerciement à mon tuteur","Je commence mon rapport à partir du modèle, pendant que mes souvenirs sont frais","Je rédige avec mes propres mots : le copier-coller d'internet est interdit","Je vérifie mon rapport avec l'outil en ligne, puis je corrige","Je fais relire mon rapport, puis j'exporte mon PDF"]),
+   N('Le rendu',"<p><b>Deux fichiers</b> : le fichier .odt, .docx ou .pages, et le PDF, nommés <b>Classe_NOM_Prénom_RapportStage</b>, de 5 Mo maximum chacun, déposés sur École Directe, espace « 2026-2027 Dépôt rapports de stage ».</p><p style='margin-top:8px'><b>Au plus tard le jeudi 18 février 2027.</b> Stage en Gendarmerie (14 au 18 décembre 2026) : jeudi 28 janvier 2027. Autre période : 6 semaines après la fin du stage. <b>Bonus</b> : 1 point si tu rends ton rapport dans les 4 semaines qui suivent la fin du stage.</p>"),
+   {t:'grid',items:[T('f_fin','Fin de mon stage'),T('f_rendu','Je rends mon rapport au plus tard le')]}]},
+ {id:'sauvegarde',nav:'Sauvegarde',title:'Mes notes',sub:'Sauvegarder, récupérer, réutiliser',items:[{t:'save'}]}
+];
+
+/* ---------- Données ---------- */
+let D={};
+try{D=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){D={}}
+let timer=null;
+const stamp=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function save(){
+  clearTimeout(timer);timer=setTimeout(()=>{
+    D._maj=new Date().toISOString();
+    let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){ok=false}
+    const s=$('#saved');s.textContent=ok?'Enregistré · '+stamp():'Enregistrement impossible : fais une sauvegarde en fichier';s.className=ok?'on':'';
+    paintNav();
+  },300)}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+/* ---------- Remplissage ---------- */
+const fieldsOf=s=>s.items.flatMap(it=>it.t==='grid'?it.items:[it]).filter(it=>it.id);
+const filled=it=>{const v=D[it.id];if(it.t==='checks')return Array.isArray(v)&&v.some(Boolean);if(it.t==='rows')return Array.isArray(v)&&v.some(r=>Object.values(r).some(x=>String(x).trim()));return v!=null&&String(v).trim()!==''};
+function paintNav(){
+  $('#nav').innerHTML=SEC.map(s=>{const f=fieldsOf(s),n=f.filter(filled).length;
+    const c=f.length?`<i>${n}/${f.length}</i>`:'';
+    return `<a href="#${s.id}" class="${s.id===cur?'cur':''} ${f.length&&n===f.length?'done':''}">${esc(s.nav)}${c}</a>`}).join('');
+  const a=$('#nav a.cur');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+/* ---------- Rendu ---------- */
+const area=it=>`<label class="f"><span class="lb">${esc(it.label)}</span>${it.hint?`<span class="hi">${esc(it.hint)}</span>`:''}<textarea data-k="${it.id}" rows="3">${esc(D[it.id]||'')}</textarea></label>`;
+const text=it=>`<label class="f"><span class="lb">${esc(it.label)}</span><input type="text" data-k="${it.id}" value="${esc(D[it.id]||'')}" placeholder="${esc(it.ph||'')}"></label>`;
+function item(it){
+  switch(it.t){
+    case 'area':return `<div class="card">${area(it)}</div>`;
+    case 'text':return `<div class="card">${text(it)}</div>`;
+    case 'grid':return `<div class="card">${it.title?`<h3>${esc(it.title)}</h3>`:''}<div class="grid2">${it.items.map(text).join('')}</div></div>`;
+    case 'checks':{const v=D[it.id]||[];return `<div class="card"><h3>${esc(it.title)}</h3><ul class="checks">${it.items.map((l,i)=>`<li><label><input type="checkbox" data-c="${it.id}" data-i="${i}" ${v[i]?'checked':''}><span>${esc(l)}</span></label></li>`).join('')}</ul></div>`}
+    case 'note':return `<div class="card note"><h3>${esc(it.title)}</h3>${it.html}</div>`;
+    case 'mood':return `<div class="card"><span class="lb">${esc(it.label)}</span><div class="mood" role="radiogroup">${it.opts.map(o=>`<label><input type="radio" name="${it.id}" data-m="${it.id}" value="${esc(o)}" ${D[it.id]===o?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></div>`;
+    case 'rows':{const v=D[it.id]||[];return `<div class="card"><h3>${esc(it.title)}</h3><span class="hi">${esc(it.hint)}</span>
+      ${v.map((r,i)=>`<div class="row"><span class="n">N° ${i+1}</span><button type="button" class="del" data-del="${it.id}" data-i="${i}" aria-label="Supprimer la ligne ${i+1}">Supprimer</button>
+      ${it.cols.map(c=>`<label class="f"><span class="lb">${esc(c.l)}</span><input type="text" data-r="${it.id}" data-i="${i}" data-col="${c.k}" value="${esc(r[c.k]||'')}"></label>`).join('')}</div>`).join('')}
+      <button type="button" class="ghost" data-add="${it.id}">+ ${esc(it.add)}</button></div>`}
+    case 'home':return home();
+    case 'save':return saveUI();
+  }return ''}
+function home(){
+  return `<div class="card"><h3>Comment ça marche</h3><ol class="tips">
+    <li><b>Avant le stage</b>, remplis la rubrique « Avant le stage » : elle servira à ton introduction.</li>
+    <li><b>Pendant le stage</b>, note tes observations le jour même, dans le journal du jour.</li>
+    <li><b>Après le stage</b>, chaque rubrique t'aide à rédiger la partie du rapport indiquée sous son titre.</li></ol></div>
+  <div class="card note"><h3>Où sont mes notes ?</h3><p>Tes notes s'enregistrent toutes seules <b>sur cet appareil, dans ce navigateur</b>. Rien n'est envoyé sur internet : personne d'autre ne peut les lire. Si tu changes de téléphone, de navigateur, ou si tu effaces l'historique, elles disparaissent. Pense donc à faire une <b>sauvegarde en fichier</b> à la fin de chaque journée (rubrique « Sauvegarde »).</p></div>
+  <div class="card"><h3>Sur iPhone : ajoute le carnet à ton écran d'accueil</h3><p style="margin:0">Dans Safari, touche le bouton Partager puis « Sur l'écran d'accueil ». Le carnet s'ouvre alors comme une application, et tes notes y sont mieux protégées.</p></div>
+  <div class="pn"><button type="button" data-go="stage">Commencer</button></div>`}
+function saveUI(){
+  return `<div class="card act"><h3>Sauvegarder mes notes</h3><span class="hi">Crée un fichier de sauvegarde à garder sur ton téléphone ou ton ordinateur. Fais-le à la fin de chaque journée de stage.</span>
+    <button type="button" id="bSave">Télécharger ma sauvegarde</button></div>
+  <div class="card act"><h3>Récupérer mes notes</h3><span class="hi">Sur un autre appareil, ou si tes notes ont disparu : ouvre ton fichier de sauvegarde. Il remplace les notes actuelles.</span>
+    <button type="button" class="ghost" id="bLoad">Ouvrir un fichier de sauvegarde</button><input type="file" id="fLoad" accept=".json,application/json" hidden></div>
+  <div class="card act"><h3>Utiliser mes notes pour le rapport</h3><span class="hi">Toutes tes notes, rangées par partie du rapport. Attention : ce sont des notes, pas ton rapport. Rédige ensuite de vraies phrases dans le modèle.</span>
+    <button type="button" id="bCopy">Copier toutes mes notes</button>
+    <button type="button" class="ghost" id="bTxt">Télécharger mes notes en texte</button></div>
+  <div class="card act"><h3>Le carnet papier</h3><span class="hi">La version à imprimer, si tu préfères écrire à la main.</span>
+    <a class="btn" href="Carnet_de_stage_3e.pdf" download>Télécharger le carnet PDF</a></div>
+  <div class="card act"><h3>Tout effacer</h3><span class="hi">Efface toutes les notes de cet appareil. Fais d'abord une sauvegarde.</span>
+    <button type="button" class="ghost" id="bClear">Effacer toutes mes notes</button>
+    <div class="ask" id="ask"><button type="button" class="danger" id="bYes">Oui, tout effacer</button><button type="button" class="ghost" id="bNo">Annuler</button></div></div>
+  <p id="msg" role="status"></p>`}
+
+let cur='accueil';
+function show(id){
+  const i=Math.max(0,SEC.findIndex(s=>s.id===id));const s=SEC[i];cur=s.id;
+  const prev=SEC[i-1],next=SEC[i+1];
+  $('#main').innerHTML=`<div class="head"><h2>${esc(s.title)}</h2><p>${esc(s.sub)}</p>${s.rap?`<span class="rap">Pour le rapport → <b>${esc(s.rap)}</b></span>`:''}</div>
+    ${s.items.map(item).join('')}
+    ${s.id!=='accueil'?`<div class="pn">${prev?`<button type="button" class="ghost" data-go="${prev.id}">← ${esc(prev.nav)}</button>`:''}${next?`<button type="button" data-go="${next.id}">${esc(next.nav)} →</button>`:''}</div>`:''}`;
+  document.querySelectorAll('textarea').forEach(grow);
+  paintNav();window.scrollTo(0,0);
+}
+const grow=t=>{t.style.height='auto';t.style.height=Math.max(96,t.scrollHeight+4)+'px'};
+
+/* ---------- Événements ---------- */
+const main=$('#main');
+main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(d.k){D[d.k]=t.value;if(t.tagName==='TEXTAREA')grow(t);save()}
+  else if(d.r){(D[d.r]??=[])[+d.i]??={};D[d.r][+d.i][d.col]=t.value;save()}});
+main.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.c){const a=D[d.c]||[];a[+d.i]=t.checked;D[d.c]=a;save()}
+  else if(d.m){D[d.m]=t.value;save()}});
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go){location.hash=d.go;return}
+  if(d.add){(D[d.add]??=[]).push({});const n=D[d.add].length-1;save();const y=window.scrollY;show(cur);window.scrollTo(0,y);const f=main.querySelector(`[data-r="${d.add}"][data-i="${n}"]`);if(f)f.focus();return}
+  if(d.del){D[d.del].splice(+d.i,1);save();const y=window.scrollY;show(cur);window.scrollTo(0,y);return}
+  const msg=$('#msg');
+  if(b.id==='bSave'){download(`carnet_de_stage_sauvegarde_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({app:'carnet-stage-3e',v:1,date:new Date().toISOString(),data:D},null,1),'application/json');msg.textContent='Sauvegarde créée. Garde ce fichier précieusement.'}
+  if(b.id==='bLoad')$('#fLoad').click();
+  if(b.id==='bTxt'){download('mes_notes_de_stage.txt',asText(),'text/plain');msg.textContent='Fichier texte créé.'}
+  if(b.id==='bCopy'){const t=asText();
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>msg.textContent='Notes copiées : colle-les dans ton document (appui long → Coller).').catch(()=>msg.textContent='La copie automatique ne marche pas ici : utilise « Télécharger mes notes en texte ».')}
+  if(b.id==='bClear')$('#ask').classList.add('show');
+  if(b.id==='bNo')$('#ask').classList.remove('show');
+  if(b.id==='bYes'){D={};try{localStorage.removeItem(KEY)}catch(e){}$('#ask').classList.remove('show');show(cur);$('#msg').textContent='Toutes les notes ont été effacées de cet appareil.'}
+});
+main.addEventListener('change',e=>{if(e.target.id!=='fLoad')return;const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='carnet-stage-3e'||typeof o.data!=='object')throw 0;
+    D=o.data;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}show(cur);$('#msg').textContent='Notes récupérées depuis ta sauvegarde.'})
+  .catch(()=>{$('#msg').textContent='Ce fichier n\'est pas une sauvegarde du carnet de stage.'})});
+function download(name,content,type){
+  const u=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+  const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function asText(){
+  const out=['MES NOTES DE STAGE'+(D.nom?' — '+D.nom:''),''];
+  for(const s of SEC){const f=fieldsOf(s).filter(filled);if(!f.length)continue;
+    out.push('','=== '+s.title.toUpperCase()+(s.rap?'  (pour : '+s.rap+')':'')+' ===');
+    for(const it of f){const v=D[it.id];
+      if(it.t==='checks')out.push(it.title+' :',...it.items.map((l,i)=>(v[i]?'  [x] ':'  [ ] ')+l));
+      else if(it.t==='rows'){out.push(it.title+' :');v.forEach((r,i)=>out.push('  '+(i+1)+'. '+it.cols.map(c=>r[c.k]||'…').join(' — ')))}
+      else out.push((it.label||it.title)+' :','  '+String(v).trim().replace(/\n/g,'\n  '))}}
+  return out.join('\n')+'\n'}
+
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'accueil');
+}
+</script>
+</body>
+</html>
