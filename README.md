@@ -4,7 +4,8 @@ Outils pour l'aide à la réalisation du rapport de stage d'observation de 3e (C
 
 ## Contenu
 
-- `index.html` : le vérificateur. L'élève dépose son fichier (.docx, .odt ou .pages) et son PDF ; la page contrôle les consignes de mise en forme du livret et explique comment corriger. Tout se passe dans le navigateur : aucun fichier n'est envoyé.
+- `index.html` : la page d'accueil des élèves, avec les 4 étapes (carnet, modèles, vérification, rendu).
+- `verification/index.html` : le vérificateur. L'élève dépose son fichier (.docx, .odt ou .pages) et son PDF ; la page contrôle les consignes de mise en forme du livret et explique comment corriger. Tout se passe dans le navigateur : aucun fichier n'est envoyé.
 - `modeles/` : les modèles de rapport déjà mis en forme, téléchargeables depuis la page.
   - `MODELE_Rapport_de_stage_Word.dotx` (Word)
   - `MODELE_Rapport_de_stage_LibreOffice.ott` (LibreOffice, OpenOffice)
@@ -14,7 +15,7 @@ Outils pour l'aide à la réalisation du rapport de stage d'observation de 3e (C
 
 ## Mise en ligne
 
-Avec GitHub Pages (Settings → Pages → Deploy from a branch → `main`, dossier `/ (root)`), l'outil est accessible à l'adresse `https://mmeguyot.github.io/rapport-stage-3e/`.
+Avec GitHub Pages (Settings → Pages → Deploy from a branch → `main`, dossier `/ (root)`), la page d'accueil est à l'adresse `https://mmeguyot.github.io/rapport-stage-3e/` ; le vérificateur à `…/verification/` et le carnet à `…/carnet/`.
 
 ## Refaire les modèles
 

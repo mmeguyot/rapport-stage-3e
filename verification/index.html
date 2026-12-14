@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérifier mon rapport de stage</title>
+<meta name="claude:search" content="Outil pour élèves de 3e qui vérifie la mise en forme d'un rapport de stage d'observation. On dépose son fichier .docx ou .odt et son PDF ; la page contrôle le nom des fichiers, le poids, le format A4, les marges, la police Arial 12, le texte justifié, les titres, le sommaire, la numérotation des pages et les légendes des illustrations. Les résultats s'affichent en vert, orange et rouge, avec la marche à suivre pour corriger. Des modèles de rapport déjà mis en forme sont proposés en téléchargement pour Word, LibreOffice et Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0f172a);--card:light-dark(#fff,#1e293b);--ink:light-dark(#1e293b,#e2e8f0);--mut:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#334155);--blue:light-dark(#2563eb,#60a5fa);--blue2:light-dark(#eff6ff,#172554);--vio:light-dark(#7c3aed,#a78bfa);--vio2:light-dark(#f5f3ff,#2e1065);--ok:light-dark(#15803d,#4ade80);--ok2:light-dark(#f0fdf4,#052e16);--warn:light-dark(#b45309,#fbbf24);--warn2:light-dark(#fffbeb,#422006);--bad:light-dark(#dc2626,#f87171);--bad2:light-dark(#fef2f2,#450a0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;padding:8px 16px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible,label:focus-within{outline:3px solid var(--vio);outline-offset:2px}
+.mono{font-family:"Space Mono",ui-monospace,monospace;font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:flex-end;border-bottom:4px solid var(--blue);padding-bottom:12px}
+header h1{color:var(--blue);font-size:clamp(28px,5vw,42px);font-weight:800}
+header p{margin:6px 0 0;color:var(--vio);font-weight:700;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:20px 0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps b.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--vio);color:#fff;display:grid;place-items:center}
+</style>
+<header>
+  <div>
+    <h1>Vérifier mon rapport de stage</h1>
+    <p>Les consignes de mise en forme du livret 2026-2027, contrôlées en quelques secondes</p>
+  </div>
+  <div class="mono" style="text-align:right"><a href="../" style="color:var(--blue);font-weight:700;font-family:Nunito,sans-serif;font-size:15px">← Accueil rapport de stage</a><br>Rapport de stage — 3e</div>
+</header>
+<ol class="steps">
+  <li><b class="n">1</b><span>Exporte ton rapport en <b>PDF</b> depuis ton logiciel de traitement de texte.</span></li>
+  <li><b class="n">2</b><span>Dépose ici <b>tes deux fichiers</b> : le fichier .odt, .docx ou .pages et le PDF.</span></li>
+  <li><b class="n">3</b><span>Corrige ce qui est en <b style="color:var(--bad)">rouge</b> et en <b style="color:var(--warn)">orange</b>, puis vérifie à nouveau.</span></li>
+</ol>
+<p class="tpl-hint">Pas encore commencé ton rapport ? <a href="#modeles">Télécharge un modèle déjà mis en forme</a>.</p>
+
+<style>
+.tpl-hint{margin:-6px 0 16px;text-align:center;font-weight:700}
+.tpl-hint a,#modeles a{color:var(--blue)}
+#drop{display:block;border:3px dashed var(--blue);background:var(--blue2);border-radius:18px;padding:40px 20px;text-align:center;cursor:pointer;transition:background .15s}
+#drop.over{background:var(--vio2);border-color:var(--vio)}
+#drop svg{width:64px;height:64px;color:var(--blue)}
+#drop strong{display:block;font-size:22px;color:var(--blue);margin:8px 0 4px}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+.privacy{margin:10px 0 0;color:var(--mut);font-size:14px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+#status{text-align:center;font-weight:700;color:var(--vio);min-height:1.5em;margin:12px 0 0}
+</style>
+<label id="drop" for="pick">
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M16 6h22l12 12v40H16z"/><path d="M38 6v12h12"/><path d="M24 30h18M24 38h18M24 46h12"/><circle cx="46" cy="48" r="9" fill="var(--card)"/><path d="M42 48l3 3 5-6"/></svg>
+  <strong>Clique ici ou glisse tes fichiers</strong>
+  <span>.odt · .docx · .pages · .pdf — tu peux en déposer deux d'un coup</span>
+  <input id="pick" type="file" multiple accept=".odt,.docx,.pages,.pdf,.doc">
+</label>
+<p class="privacy">Tes fichiers restent sur ton ordinateur : l'analyse se fait dans ton navigateur, rien n'est envoyé sur internet.</p>
+<div class="bar"><button id="demo" class="ghost" type="button">Voir un exemple de résultat</button></div>
+<p id="status" role="status"></p>
+
+<style>
+#out{margin-top:8px}
+.sum{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.sum h2{font-size:24px}
+.sum .files{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.pill.ok{background:var(--ok2);color:var(--ok)}.pill.warn{background:var(--warn2);color:var(--warn)}.pill.fail{background:var(--bad2);color:var(--bad)}
+.demo{background:var(--vio2);color:var(--vio);border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.grp h3{font-size:19px;color:var(--blue);padding:14px 18px;border-bottom:1px solid var(--line);background:var(--blue2)}
+.grp ul{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:12px 18px;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px}
+.ok .ic{background:var(--ok)}.warn .ic{background:var(--warn)}.fail .ic{background:var(--bad)}.info .ic{background:var(--blue)}.na .ic{background:var(--mut)}
+.it b.t{display:block;font-size:17px}
+.it .d{color:var(--mut);font-size:15px;overflow-wrap:anywhere}
+.it .d q{color:var(--ink);font-style:italic}
+.it details{grid-column:2;margin-top:4px;background:var(--vio2);border-radius:10px;padding:8px 12px;font-size:15px}
+.it summary{cursor:pointer;font-weight:700;color:var(--vio);min-height:28px}
+.it details p{margin:6px 0 2px}
+.manual li{display:flex;gap:12px;align-items:flex-start;padding:10px 18px;border-top:1px solid var(--line)}
+.manual li:first-child{border-top:0}
+.manual input{width:22px;height:22px;margin-top:2px;accent-color:var(--vio);flex:none}
+.note{color:var(--mut);font-size:14px;margin-top:18px}
+</style>
+<section id="out" aria-live="polite"></section>
+
+<style>
+#modeles{margin-top:36px;scroll-margin-top:16px}
+#modeles h2{font-size:26px;color:var(--blue)}
+#modeles>p{margin:6px 0 16px;color:var(--mut)}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:19px;color:var(--vio)}
+.card p{margin:0;font-size:15px}
+.card .mono{font-size:12px;overflow-wrap:anywhere}
+#modeles a.dl{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none}
+.card a.dl:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.yel{background:#fde047;color:#1e293b;padding:0 4px;border-radius:3px}
+#dlmsg{text-align:center;font-weight:700;color:var(--vio);min-height:1.5em;margin-top:10px}
+</style>
+<section id="modeles">
+  <h2>Commencer avec un modèle</h2>
+  <p>Ces modèles respectent déjà toutes les règles : A4, marges, Arial 12 justifié, titres, sommaire automatique, numéros de page et légendes. Remplace les passages surlignés en <span class="yel">jaune</span>, puis supprime ceux qui restent.</p>
+  <div class="tpl">
+    <div class="card"><h3>Word</h3><p>Double-clique sur le fichier : un nouveau document s'ouvre. Enregistre-le en <b>.docx</b> avec le bon nom.</p><div class="mono">MODELE_Rapport_de_stage_Word.dotx</div><a class="dl" href="../modeles/MODELE_Rapport_de_stage_Word.dotx" download>Télécharger le modèle Word</a></div>
+    <div class="card"><h3>LibreOffice ou OpenOffice</h3><p>Double-clique sur le fichier : un nouveau document « Sans nom » s'ouvre. Enregistre-le en <b>.odt</b> avec le bon nom.</p><div class="mono">MODELE_Rapport_de_stage_LibreOffice.ott</div><a class="dl" href="../modeles/MODELE_Rapport_de_stage_LibreOffice.ott" download>Télécharger le modèle LibreOffice</a></div>
+    <div class="card"><h3>Pages (Mac, iPad)</h3><p>Ouvre le fichier avec Pages, puis Fichier → <b>Enregistrer</b> : il devient un fichier .pages. Vérifie ensuite ton PDF ici.</p><div class="mono">MODELE_Rapport_de_stage_Pages.docx</div><a class="dl" href="../modeles/MODELE_Rapport_de_stage_Pages.docx" download>Télécharger le modèle Pages</a></div>
+  </div>
+  <p id="dlmsg" role="status"></p>
+</section>
+
+<footer class="mono" style="margin-top:32px;border-top:1px solid var(--line);padding-top:12px">Collège Notre-Dame · Rapport de stage d'observation 2026-2027 · En cas de doute, c'est le livret de consignes qui fait foi.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g,"'");
+const flat=s=>norm(s).normalize('NFD').replace(/\p{M}/gu,'');
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const fr=(v,d=2)=>(+(+v).toFixed(d)).toLocaleString('fr-FR');
+const cut=(s,n=60)=>{s=s.trim().replace(/\s+/g,' ');return s.length>n?s.slice(0,n)+'…':s};
+const parseXml=t=>new DOMParser().parseFromString(t,'application/xml');
+const zxml=async(z,p)=>{const f=z.file(p);return f?parseXml(await f.async('string')):null};
+const ztxt=async(z,p)=>{const f=z.file(p);return f?await f.async('string'):''};
+const mergeDef=(...os)=>{const o={};for(const x of os)if(x)for(const k in x)if(x[k]!==undefined&&x[k]!==null)o[k]=x[k];return o};
+const MO=1024*1024, MAXW=5*MO;
+
+/* ---------- Lecture .docx ---------- */
+const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',A='http://schemas.openxmlformats.org/drawingml/2006/main';
+const wa=(el,n)=>{if(!el)return null;const v=el.getAttributeNS(W,n);return v===null||v===''?el.getAttribute('w:'+n):v};
+const wc=(el,n)=>{if(!el)return null;for(const c of el.children)if(c.namespaceURI===W&&c.localName===n)return c;return null};
+const wall=(el,n)=>el?[...el.getElementsByTagNameNS(W,n)]:[];
+const isW=(n,l)=>n.nodeType===1&&n.namespaceURI===W&&n.localName===l;
+function rprOf(rPr,th){
+  if(!rPr)return{};const o={};const f=wc(rPr,'rFonts');
+  if(f){const a=wa(f,'ascii')||wa(f,'hAnsi'),t=wa(f,'asciiTheme')||wa(f,'hAnsiTheme');if(a)o.font=a;else if(t)o.font=t.startsWith('major')?th.major:th.minor}
+  const sz=wc(rPr,'sz');if(sz&&wa(sz,'val'))o.size=+wa(sz,'val')/2;
+  const b=wc(rPr,'b');if(b){const v=wa(b,'val');o.bold=!(v==='0'||v==='false'||v==='off')}
+  const c=wc(rPr,'color');if(c&&wa(c,'val'))o.color=wa(c,'val').toUpperCase();
+  const sh=wc(rPr,'shd');if(sh){const f=(wa(sh,'fill')||'').toUpperCase();if(/^FFFF(00|66|99)$/.test(f))o.hl='yellow';else if(f&&f!=='AUTO'&&f!=='FFFFFF')o.bg=f}
+  const hl=wc(rPr,'highlight');if(hl&&wa(hl,'val')&&wa(hl,'val')!=='none')o.hl=wa(hl,'val');
+  return o}
+function pprOf(pPr){
+  if(!pPr)return{};const o={};const jc=wc(pPr,'jc');
+  if(jc){const v=wa(jc,'val')||'';o.align=/both|distribute|kashida/i.test(v)?'justify':v}
+  const ol=wc(pPr,'outlineLvl');if(ol)o.outline=+wa(ol,'val');
+  const pb=wc(pPr,'pageBreakBefore');if(pb){const v=wa(pb,'val');o.pbb=!(v==='0'||v==='false'||v==='off')}
+  const sh=wc(pPr,'shd');if(sh){const f=(wa(sh,'fill')||'').toUpperCase();if(f&&f!=='AUTO'&&f!=='FFFFFF')o.pbg=f}
+  return o}
+async function parseDocx(zip){
+  const doc=await zxml(zip,'word/document.xml');if(!doc)throw new Error('Ce fichier .docx est illisible.');
+  const sx=await zxml(zip,'word/styles.xml'),th=await zxml(zip,'word/theme/theme1.xml');
+  const theme={minor:null,major:null};
+  if(th)for(const k of['minor','major']){const f=th.getElementsByTagNameNS(A,k+'Font')[0];const l=f&&[...f.children].find(c=>c.localName==='latin');if(l)theme[k]=l.getAttribute('typeface')}
+  const S={};let defP=null,dR={font:null,size:10,bold:false},dP={align:'left'};
+  if(sx){
+    const dd=wall(sx.documentElement,'docDefaults')[0];
+    if(dd){dR=mergeDef(dR,rprOf(wall(dd,'rPr')[0],theme));dP=mergeDef(dP,pprOf(wall(dd,'pPr')[0]))}
+    for(const s of wall(sx.documentElement,'style')){
+      const id=wa(s,'styleId'),n=wc(s,'name'),b=wc(s,'basedOn');
+      S[id]={type:wa(s,'type'),name:(n?wa(n,'val'):id||'').toLowerCase(),based:b?wa(b,'val'):null,r:rprOf(wc(s,'rPr'),theme),p:pprOf(wc(s,'pPr'))};
+      const d=wa(s,'default');if((d==='1'||d==='true')&&S[id].type==='paragraph')defP=id}
+  }
+  const memo={};
+  const res=(id,d=0)=>{if(!id||!S[id]||d>20)return{r:{},p:{}};if(memo[id])return memo[id];const s=S[id],b=res(s.based,d+1);return memo[id]={r:mergeDef(b.r,s.r),p:mergeDef(b.p,s.p)}};
+  const body=wall(doc.documentElement,'body')[0];
+  const paras=[],imgPos=[];
+  for(const p of wall(body,'p')){
+    let ctx='main';
+    for(let a=p.parentNode;a&&a.nodeType===1;a=a.parentNode){
+      if(isW(a,'txbxContent')){ctx='textbox';break}
+      if(isW(a,'tbl')&&ctx==='main')ctx='table';
+      if(isW(a,'sdt')){const g=wall(a,'docPartGallery')[0];if(g&&/contents/i.test(wa(g,'val')||''))ctx='toc'}
+    }
+    const own=el=>{for(let a=el.parentNode;a;a=a.parentNode)if(isW(a,'p'))return a===p;return false};
+    const pPr=wc(p,'pPr'),ps0=pPr&&wc(pPr,'pStyle');
+    const sid=(ps0?wa(ps0,'val'):null)||defP,ps=res(sid),pp=mergeDef(dP,ps.p,pprOf(pPr)),name=S[sid]?.name||'';
+    const runs=[];let instr='',images=0,seen=false,brStart=false,brIn=false;
+    for(const r of wall(p,'r')){
+      if(!own(r))continue;let t='';
+      for(const c of r.children){if(isW(c,'t')){t+=c.textContent;if(c.textContent.trim())seen=true}else if(isW(c,'tab'))t+=' ';else if(isW(c,'instrText'))instr+=c.textContent+' ';
+        else if((isW(c,'br')&&wa(c,'type')==='page')||isW(c,'lastRenderedPageBreak')){if(seen)brIn=true;else brStart=true}}
+      let link=false;for(let a=r.parentNode;a&&a!==p;a=a.parentNode)if(isW(a,'hyperlink'))link=true;
+      const rPr=wc(r,'rPr'),rs0=rPr&&wc(rPr,'rStyle'),rs=rs0?res(wa(rs0,'val')):{r:{}};
+      if(rs0&&/hyperlink|lien/i.test(wa(rs0,'val')||''))link=true;
+      if(t)runs.push({t,link,...mergeDef(dR,ps.r,rs.r,rprOf(rPr,theme))})}
+    if(/\bHYPERLINK\b/.test(instr))for(const r of runs)r.link=true;
+    for(const f of wall(p,'fldSimple'))if(own(f))instr+=(wa(f,'instr')||'')+' ';
+    for(const d of wall(p,'drawing'))if(own(d)&&d.getElementsByTagNameNS(A,'blip').length&&!wall(d,'txbxContent').length)images++;
+    for(const d of wall(p,'pict'))if(own(d)&&d.getElementsByTagName('v:imagedata').length)images++;
+    for(let k=0;k<images;k++)imgPos.push(paras.length);
+    let level=null;const m=name.match(/^heading (\d)/);
+    if(m)level=+m[1];else if(name==='title')level=0;else if(pp.outline!==undefined&&pp.outline<9)level=pp.outline+1;
+    let kind='body';
+    if(ctx==='toc'||/^(toc|contents|table of figures|index)\b/.test(name))kind='toc';
+    else if(/\bSEQ\b/.test(instr)||['caption','figure','illustration','drawing','légende','text','table'].includes(name))kind='caption';
+    else if(level!==null)kind='heading';
+    paras.push({text:runs.map(r=>r.t).join(''),ctx,kind,level,align:pp.align,runs,images,style:name,pbg:pp.pbg,
+      before:!!pp.pbb||brStart,inside:brIn||!!(pPr&&wc(pPr,'sectPr'))});
+  }
+  const tw=v=>v==null?null:Math.abs(+v)/567;
+  const pages=wall(doc.documentElement,'sectPr').map(s=>{const z=wc(s,'pgSz'),m=wc(s,'pgMar');return{w:tw(wa(z,'w')),h:tw(wa(z,'h')),orient:wa(z,'orient'),mt:tw(wa(m,'top')),mb:tw(wa(m,'bottom')),ml:tw(wa(m,'left')),mr:tw(wa(m,'right'))}});
+  let pageNum=false;
+  for(const f of Object.keys(zip.files))if(/^word\/(header|footer)\d*\.xml$/.test(f)){const t=await ztxt(zip,f);if(/<w:instrText[^>]*>\s*PAGE\b/.test(t)||/w:instr="\s*PAGE\b/.test(t)||/Page Numbers/.test(t))pageNum=true}
+  const raw=await ztxt(zip,'word/document.xml');
+  const tocs=[...raw.matchAll(/(?:<w:instrText[^>]*>|w:instr=")\s*TOC\b([^<"]*)/g)].map(m=>m[1]);
+  const app=await ztxt(zip,'docProps/app.xml'),pm=app.match(/<Pages>(\d+)<\/Pages>/);
+  return{format:'docx',pages,paras,imgPos,pageNum,toc:tocs.some(x=>!/\\c/.test(x))||/Table of Contents/.test(raw),illus:tocs.some(x=>/\\c/.test(x)),pageCount:pm?+pm[1]:null};
+}
+
+/* ---------- Lecture .odt ---------- */
+const NS={text:'urn:oasis:names:tc:opendocument:xmlns:text:1.0',style:'urn:oasis:names:tc:opendocument:xmlns:style:1.0',fo:'urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0',draw:'urn:oasis:names:tc:opendocument:xmlns:drawing:1.0',table:'urn:oasis:names:tc:opendocument:xmlns:table:1.0',office:'urn:oasis:names:tc:opendocument:xmlns:office:1.0',svg:'urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0'};
+const oa=(el,ns,n)=>el?el.getAttributeNS(NS[ns],n):null;
+const oc=(el,ns,n)=>el?[...el.children].find(c=>c.namespaceURI===NS[ns]&&c.localName===n)||null:null;
+const oall=(el,ns,n)=>el?[...el.getElementsByTagNameNS(NS[ns],n)]:[];
+const isN=(n,ns,l)=>n.nodeType===1&&n.namespaceURI===NS[ns]&&n.localName===l;
+const cm=v=>{if(!v)return null;const m=String(v).trim().match(/^(-?[\d.]+)\s*(cm|mm|in|pt|pc|px)?$/);if(!m)return null;return +m[1]*{cm:1,mm:.1,in:2.54,pt:2.54/72,pc:2.54/6,px:2.54/96}[m[2]||'cm']};
+async function parseOdt(zip){
+  const C=await zxml(zip,'content.xml'),Sx=await zxml(zip,'styles.xml');if(!C)throw new Error('Ce fichier .odt est illisible.');
+  const faces={};
+  for(const d of[Sx,C])if(d)for(const f of oall(d.documentElement,'style','font-face'))faces[oa(f,'style','name')]=(oa(f,'svg','font-family')||oa(f,'style','name')).replace(/['"]/g,'').trim();
+  const props=s=>{const o={},pp=oc(s,'style','paragraph-properties'),tp=oc(s,'style','text-properties');
+    const bgc=v=>v&&v!=='transparent'&&!/^#?f{6}$/i.test(v)?v.replace('#','').toUpperCase():null;
+    if(pp){const a=oa(pp,'fo','text-align');if(a)o.align=a;if(oa(pp,'fo','break-before')==='page')o.pbb=true;if(oa(pp,'fo','break-after')==='page')o.pba=true;const g=bgc(oa(pp,'fo','background-color'));if(g)o.pbg=g}
+    if(tp){const fn=oa(tp,'style','font-name'),ff=oa(tp,'fo','font-family');
+      if(fn)o.font=faces[fn]||fn;else if(ff)o.font=ff.replace(/['"]/g,'').split(',')[0].trim();
+      const fs=oa(tp,'fo','font-size');if(fs)o.size=/%$/.test(fs)?fs:cm(fs)*72/2.54;
+      const fw=oa(tp,'fo','font-weight');if(fw)o.bold=fw==='bold'||+fw>=600;
+      const co=oa(tp,'fo','color');if(co)o.color=co.replace('#','').toUpperCase();
+      const g=bgc(oa(tp,'fo','background-color'));if(g){if(/^FFFF(00|66|99)$/.test(g))o.hl='yellow';else o.bg=g}}
+    return o};
+  let base={font:'Liberation Serif',size:12,bold:false,align:'start'};
+  if(Sx)for(const ds of oall(Sx.documentElement,'style','default-style'))if(oa(ds,'style','family')==='paragraph'){const p=props(ds);if(typeof p.size==='string')delete p.size;base=mergeDef(base,p)}
+  const S={};
+  for(const d of[Sx,C])if(d)for(const s of oall(d.documentElement,'style','style'))S[oa(s,'style','family')+':'+oa(s,'style','name')]={parent:oa(s,'style','parent-style-name'),disp:(oa(s,'style','display-name')||oa(s,'style','name')||'').replace(/_20_/g,' ').toLowerCase(),master:oa(s,'style','master-page-name'),p:props(s)};
+  const memo={};
+  const res=(fam,name,d=0)=>{const k=fam+':'+name;if(!name||!S[k]||d>20)return fam==='paragraph'?base:{};if(memo[k])return memo[k];
+    const s=S[k],b=res(fam,s.parent,d+1),o=mergeDef(b,s.p);
+    if(typeof o.size==='string'&&typeof b.size==='number')o.size=b.size*parseFloat(o.size)/100;return memo[k]=o};
+  const chain=(fam,name)=>{const out=[];for(let i=0;name&&S[fam+':'+name]&&i<20;i++){out.push(S[fam+':'+name].disp);name=S[fam+':'+name].parent}return out};
+  const paras=[],imgPos=[];let bodyPageNum=false,pend=false;
+  const T=NS.text;
+  const frame=(f,ctx,at)=>{if(oc(f,'draw','image'))imgPos.push(at??paras.length);const tb=oc(f,'draw','text-box');if(tb)walk(tb,ctx==='main'?'textbox':ctx)};
+  function para(p,ctx){
+    const st=oa(p,'text','style-name'),ps=res('paragraph',st),runs=[],nested=[];let seq=false,brIn=false,seen=false;
+    const inl=(node,cur)=>{for(const c of node.childNodes){
+      if(c.nodeType===3){if(c.data){runs.push({t:c.data,...cur});if(c.data.trim())seen=true}continue}
+      if(c.nodeType!==1)continue;
+      if(c.namespaceURI===T){const l=c.localName;
+        if(l==='s'){runs.push({t:' '.repeat(+(oa(c,'text','c')||1)),...cur});continue}
+        if(l==='tab'||l==='line-break'){runs.push({t:' ',...cur});continue}
+        if(l==='soft-page-break'){if(seen)brIn=true;else pend=true;continue}
+        if(l==='a'){inl(c,{...cur,link:true});continue}
+        if(/^(note|bookmark|bookmark-start|bookmark-end|reference-mark|annotation)$/.test(l))continue;
+        if(l==='sequence')seq=true;
+        if(l==='page-number')bodyPageNum=true;
+        if(l==='span'){const sp=res('text',oa(c,'text','style-name')),nc=mergeDef(cur,sp);if(typeof sp.size==='string')nc.size=cur.size*parseFloat(sp.size)/100;inl(c,nc);continue}
+        inl(c,cur);continue}
+      if(isN(c,'draw','frame')){nested.push(c);continue}
+      if(isN(c,'draw','a'))inl(c,cur)}};
+    inl(p,{font:ps.font,size:typeof ps.size==='number'?ps.size:12,bold:!!ps.bold});
+    const ch=chain('paragraph',st);
+    let level=null;if(p.localName==='h')level=+(oa(p,'text','outline-level')||1);else if(ch.includes('title'))level=0;
+    let kind='body';
+    if(ctx==='toc'||ch.some(n=>/^(contents|table of contents|illustration index|index|figure index)\b/.test(n)))kind='toc';
+    else if(seq||ch.some(n=>['caption','illustration','figure','drawing','table','text','légende'].includes(n)))kind='caption';
+    else if(level!==null)kind='heading';
+    paras.push({text:runs.map(r=>r.t).join(''),ctx,kind,level,align:ps.align==='justify'?'justify':ps.align,runs,images:0,style:ch[0]||'',pbg:ps.pbg,
+      before:pend||!!ps.pbb||!!(S['paragraph:'+st]&&S['paragraph:'+st].master),inside:brIn||!!ps.pba});pend=false;
+    const me=paras.length-1;for(const f of nested)frame(f,ctx,me);
+  }
+  function walk(el,ctx){for(const c of el.children){
+    if(c.namespaceURI===T&&c.localName==='soft-page-break')pend=true;
+    else if(c.namespaceURI===T&&(c.localName==='p'||c.localName==='h'))para(c,ctx);
+    else if(isN(c,'table','table'))walk(c,ctx==='main'?'table':ctx);
+    else if(c.namespaceURI===T&&/^(table-of-content|illustration-index|alphabetical-index|user-index|object-index|table-index|bibliography)$/.test(c.localName))walk(c,'toc');
+    else if(isN(c,'draw','frame'))frame(c,ctx);
+    else walk(c,ctx)}}
+  const body=oall(C.documentElement,'office','text')[0];
+  walk(body,'main');
+  const PL={},MP={};
+  if(Sx){
+    for(const l of oall(Sx.documentElement,'style','page-layout')){const pp=oc(l,'style','page-layout-properties'),g=n=>cm(oa(pp,'fo',n)),m=g('margin');
+      const hf=k=>{const e=oc(oc(l,'style',k+'-style'),'style','header-footer-properties');if(!e)return 0;const mh=cm(oa(e,'fo','min-height'))||0;return oa(e,'style','dynamic-spacing')==='true'?mh:mh+(cm(oa(e,'fo',k==='header'?'margin-bottom':'margin-top'))||0)};
+      PL[oa(l,'style','name')]={w:g('page-width'),h:g('page-height'),orient:oa(pp,'style','print-orientation'),mt:g('margin-top')??m,mb:g('margin-bottom')??m,ml:g('margin-left')??m,mr:g('margin-right')??m,hh:hf('header'),fh:hf('footer')}}
+    for(const m of oall(Sx.documentElement,'style','master-page'))MP[oa(m,'style','name')]={layout:oa(m,'style','page-layout-name'),num:oall(m,'text','page-number').length>0,head:!!oc(m,'style','header'),foot:!!oc(m,'style','footer')}
+  }
+  const used=new Set([MP.Standard?'Standard':Object.keys(MP)[0]]);
+  for(const k in S)if(S[k].master&&MP[S[k].master])used.add(S[k].master);
+  const ul=[...used].filter(n=>MP[n]);
+  const meta=await ztxt(zip,'meta.xml'),pc=meta.match(/meta:page-count="(\d+)"/);
+  const eff=n=>{const l=PL[MP[n].layout];if(!l)return null;const o={...l};if(MP[n].head&&o.mt<1.95)o.mt+=l.hh;if(MP[n].foot&&o.mb<1.95)o.mb+=l.fh;return o};
+  return{format:'odt',pages:ul.map(eff).filter(Boolean),paras,imgPos,pageNum:bodyPageNum||ul.some(n=>MP[n].num),
+    toc:oall(body,'text','table-of-content').length>0,illus:oall(body,'text','illustration-index').length>0,pageCount:pc?+pc[1]:null};
+}
+
+/* ---------- Lecture PDF ---------- */
+let pdfReady=null;
+const loadScript=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(new Error('script'));document.head.appendChild(s)});
+function pdfjs(){if(!pdfReady)pdfReady=(async()=>{const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await loadScript(B+'pdf.worker.min.js');await loadScript(B+'pdf.min.js');const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js';return L})();return pdfReady}
+async function parsePdf(buf){
+  const L=await pdfjs(),pdf=await L.getDocument({data:buf,disableFontFace:true,isEvalSupported:false}).promise;
+  const n=pdf.numPages,sizes=[],nums=[],fonts={},texts=[];let tot=0,sz12=0,arial=0,named=false;
+  for(let i=1;i<=n;i++){
+    const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1}),H=vp.height;sizes.push({w:vp.width,h:vp.height});
+    const tc=await pg.getTextContent();let found=null;
+    for(const it of tc.items){const s=(it.str||'').trim();if(!s)continue;const y=it.transform[5];
+      if(y<H*.13||y>H*.87){const m=s.match(/^(?:page\s*)?(\d{1,3})(?:\s*(?:\/|sur)\s*\d{1,3})?$/i);if(m)found=+m[1]}}
+    nums.push(found);if(i<=4)texts.push(tc.items.map(it=>it.str||'').join(' '));
+    if(i>1&&i<=40){
+      try{await pg.getOperatorList()}catch(e){}
+      for(const it of tc.items){const s=(it.str||'').replace(/\s/g,'');if(!s)continue;let name=it.fontName;
+        try{if(pg.commonObjs.has(it.fontName)){const f=pg.commonObjs.get(it.fontName);if(f&&f.name){name=f.name;named=true}}}catch(e){}
+        const size=Math.round(Math.hypot(it.transform[0],it.transform[1])*2)/2,k=s.length,b=String(name).replace(/^[A-Z]{6}\+/,'');
+        tot+=k;fonts[b]=(fonts[b]||0)+k;if(/arial/i.test(b))arial+=k;if(Math.abs(size-12)<.6)sz12+=k}}
+  }
+  try{pdf.destroy()}catch(e){}
+  return{n,sizes,nums,fonts:named?fonts:null,tot,arial,sz12,texts};
+}
+
+/* ---------- Conseils pour corriger ---------- */
+const FIX={
+ name:'<p>Clic droit sur le fichier → <b>Renommer</b>. Modèle à recopier : <b>3e1_DURANT_Pierre_RapportStage.docx</b> (ta classe, ton NOM en capitales, ton Prénom, puis RapportStage, séparés par des tirets bas « _ »). Pas d\'espace, pas d\'accent oublié.</p>',
+ weight:'<p><b>LibreOffice</b> : clic droit sur une image → <b>Compresser</b> (qualité JPEG 75 %, résolution 150 DPI). Pour le PDF : Fichier → Exporter au format PDF → onglet Général → Compression JPEG 75 % et « Réduire la résolution des images » à 150 DPI.</p><p><b>Word</b> : clic sur une image → Format de l\'image → <b>Compresser les images</b> → 150 ppp, et décoche « Appliquer uniquement à cette image ».</p>',
+ pdf:'<p><b>LibreOffice</b> : Fichier → <b>Exporter au format PDF</b>. <b>Word</b> : Fichier → Enregistrer sous → type <b>PDF</b>. <b>Pages</b> : Fichier → Exporter vers → PDF. Donne au PDF exactement le même nom que ton fichier, seule l\'extension change.</p>',
+ native:'<p>Il faut rendre <b>aussi</b> le fichier de ton logiciel : .odt (LibreOffice), .docx (Word) ou .pages (Pages). Si tu as un ancien .doc : Fichier → Enregistrer sous → .docx ou .odt.</p>',
+ a4:'<p><b>LibreOffice</b> : Format → <b>Style de page</b> → onglet Page → Format <b>A4</b>, Orientation <b>Portrait</b>.</p><p><b>Word</b> : Mise en page → <b>Taille</b> → A4 ; <b>Orientation</b> → Portrait.</p>',
+ margins:'<p><b>LibreOffice</b> : Format → Style de page → onglet Page → <b>Marges</b> : 2 cm partout.</p><p><b>Word</b> : Mise en page → <b>Marges</b> → Marges personnalisées : 2 ou 2,5 cm partout.</p>',
+ font:'<p>Le plus efficace : modifie le style du texte une seule fois. <b>LibreOffice</b> : panneau Styles (F11) → clic droit sur <b>Corps de texte</b> → Modifier → onglet Police : Arial, 12. <b>Word</b> : clic droit sur le style <b>Normal</b> → Modifier → Arial, 12.</p><p>Puis sélectionne tes paragraphes (pas les titres) et applique ce style. Le texte copié-collé d\'internet garde souvent sa police d\'origine : sélectionne-le et applique le style.</p>',
+ justify:'<p>Sélectionne tes paragraphes → bouton <b>Justifier</b> (raccourci <b>Ctrl+J</b>). Le texte touche alors les deux marges.</p>',
+ headings:'<p>N\'écris pas tes titres « à la main » en gras : applique un <b>style de titre</b>. <b>Titre 1</b> pour les grandes parties (Introduction, Partie 1…), <b>Titre 2</b> pour les sous-parties. LibreOffice : liste des styles en haut à gauche. Word : Accueil → Styles.</p><p>Les styles de titre servent aussi à fabriquer le sommaire automatique.</p>',
+ toc:'<p><b>LibreOffice</b> : place-toi en page 3 → Insertion → <b>Table des matières et index</b> → Table des matières, index ou bibliographie → OK.</p><p><b>Word</b> : Références → <b>Table des matières</b>.</p><p>Avant d\'exporter le PDF, mets-la à jour : clic droit dessus → <b>Mettre à jour</b>.</p>',
+ illus:'<p>Au-delà de 10 illustrations, ajoute une table des illustrations après le sommaire. <b>LibreOffice</b> : Insertion → Table des matières et index → Type : <b>Table des illustrations</b>. <b>Word</b> : Références → <b>Insérer une table des illustrations</b>.</p>',
+ pagenum:'<p><b>LibreOffice</b> : Insertion → En-tête et pied de page → <b>Pied de page</b> → Par défaut, puis dans le pied de page : Insertion → Champ → <b>Numéro de page</b>.</p><p><b>Word</b> : Insertion → <b>Numéro de page</b> → Bas de page.</p><p><b>Pages</b> : Insertion → Numéro de page.</p>',
+ captions:'<p>Clic droit sur l\'image → <b>Insérer une légende</b> (LibreOffice et Word). Le numéro « Figure 1 », « Figure 2 »… se met tout seul ; écris ensuite ce que montre l\'image.</p>',
+ refs:'<p>Chaque visuel doit être <b>évoqué dans le texte</b> : écris par exemple « comme le montre la figure 3 » ou « (voir figure 3) » dans le paragraphe qui en parle.</p>',
+ pages:'<p>Le rapport complet fait <b>au moins 10 pages</b>. Le corps (entre l\'introduction et la conclusion) fait au moins 4 pages rédigées : 1 page sur l\'entreprise, 1 page sur le métier, 2 pages sur le déroulement du stage.</p>',
+ structure:'<p>L\'ordre demandé : page de garde, remerciements, sommaire, introduction, présentation de l\'entreprise, présentation du métier, déroulement du stage, conclusion, lexique (facultatif), annexe avec la fiche d\'évaluation.</p><p>Les mots « Partie 1 : » ne sont pas obligatoires. Pour être reconnue, chaque partie a un titre en style Titre 1 qui contient son nom (« Présentation de l\'entreprise »), ou se trouve simplement à sa place : les trois Titres 1 entre l\'introduction et la conclusion sont lus comme l\'entreprise, le métier puis le déroulement.</p>',
+ cover:'<p>La page de garde doit montrer : ton NOM et ton Prénom, ta classe, le nom du collège, les dates du stage, le titre « Stage d\'observation… » et une illustration (photo, logo de l\'entreprise…).</p>',
+ placeholders:'<p>Le modèle contient des consignes surlignées en jaune, entre crochets : <b>remplace-les</b> par ton propre texte, puis supprime celles qui restent (par exemple « [Si tu n\'as pas de lexique, supprime cette page.] »). Pour les retrouver : Ctrl+F puis tape « [ ».</p>',
+ paste:'<p>Le copier-coller depuis internet est <b>interdit</b> : lis la source, puis rédige avec tes propres mots ce que tu as compris. Tu peux citer le site d\'où vient l\'information.</p><p>Ensuite, efface la mise en forme qui reste : sélectionne le passage → <b>LibreOffice</b> : Format → Effacer la mise en forme directe (Ctrl+M) ; <b>Word</b> : Accueil → Effacer toute la mise en forme. Applique enfin le style Corps de texte.</p>',
+ order:'<p><b>Titre 1</b> pour les grandes parties, <b>Titre 2</b> pour leurs sous-parties, <b>Titre 3</b> pour les sous-sous-parties : ne saute pas de niveau.</p><p>Si tu numérotes tes titres, garde une numérotation suivie : 1.1, 1.2, 1.3 dans la partie 1, puis 2.1, 2.2… dans la partie 2. Un titre numéroté « 1.2 » utilise le style Titre 2. Le sommaire t\'aide à repérer les erreurs : il montre tous tes titres dans l\'ordre.</p>',
+ break:'<p>Place-toi juste avant le titre « Remerciements » et insère un <b>saut de page</b> : <b>Ctrl+Entrée</b> (LibreOffice et Word), ou Insertion → Saut de page. N\'utilise pas une série de lignes vides : elles se décalent dès que tu modifies la page de garde.</p>',
+ annex:'<p>L\'annexe obligatoire est le <b>scan lisible</b> de ta fiche d\'évaluation, complétée et signée par ton maître de stage. Insère-la comme une image après le titre « Annexe ».</p>'
+};
+
+/* ---------- Contrôles ---------- */
+const NAME_RX=/^3e\d{1,2}_[A-ZÀ-ÖØ-Þ]+(?:[-'][A-ZÀ-ÖØ-Þ]+)*_[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]+(?:-[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]+)*_RapportStage\.(odt|docx|pages|pdf)$/;
+function nameTips(n){
+  const t=[],base=n.replace(/\.[^.]*$/,''),p=base.split('_');
+  if(/\s/.test(n))t.push('pas d\'espace : sépare les morceaux par des tirets bas « _ »');
+  if(!/^3e\d/.test(n))t.push('commence par ta classe écrite 3e1, 3e2… (pas « 3E1 » ni « 3ème1 »)');
+  if(p.length!==4)t.push(`il faut 4 morceaux séparés par « _ » (ici : ${p.length})`);
+  else{
+    if(p[1]!==p[1].toUpperCase())t.push('ton NOM doit être entièrement en capitales');
+    if(!/^[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]/.test(p[2]))t.push('ton Prénom commence par une majuscule, la suite en minuscules');
+    if(p[3]!=='RapportStage')t.push('le dernier morceau s\'écrit exactement « RapportStage »')}
+  if(!/\.(odt|docx|pages|pdf)$/.test(n))t.push('extension attendue en minuscules : .odt, .docx, .pages ou .pdf');
+  return t.length?t:['compare lettre par lettre avec le modèle 3e1_DURANT_Pierre_RapportStage'];
+}
+const SEC=[
+ {k:'Remerciements',rx:/remerci/},{k:'Sommaire',rx:/sommaire|table des mati/},{k:'Introduction',rx:/introduction/},
+ {k:'Présentation de l\'entreprise',rx:/entreprise|structure d'accueil|organisme d'accueil|societe|etablissement d'accueil|lieu de stage|employeur/},
+ {k:'Présentation du métier',rx:/metier|profession/},{k:'Déroulement du stage',rx:/deroulement|ma semaine|semaine de stage|journal de bord|jour par jour|mes journees/},
+ {k:'Conclusion',rx:/conclusion/},{k:'Lexique',rx:/lexique|glossaire/,opt:1},{k:'Annexe',rx:/annexe/}];
+const CAP_RX=/^(figure|fig\.?|illustration|image|photo(graphie)?|document|doc\.?|sch[ée]ma|graphique|dessin|plan|logo|carte)\s*(n[°o]\.?\s*)?\d+/i;
+
+function evaluate(files,M,P,errs=[]){
+  const out=[];const add=(g,s,t,d='',fix='')=>out.push({g,s,t,d,fix});
+  const G={f:'Fichiers à rendre',l:'Mise en page',x:'Texte des paragraphes',s:'Titres et plan du rapport',c:'Page de garde et sommaire',i:'Illustrations',p:'Version PDF'};
+  const ext=f=>(f.name.match(/\.([^.]+)$/)||['',''])[1].toLowerCase();
+  const nat=files.find(f=>['odt','docx','pages','doc'].includes(ext(f))),pdf=files.find(f=>ext(f)==='pdf');
+  // Fichiers
+  for(const f of files){
+    if(!['odt','docx','pages','doc','pdf'].includes(ext(f))){add(G.f,'fail',`« ${esc(f.name)} » n'est pas un format accepté`,'Formats attendus : .odt, .docx ou .pages, et .pdf.','native');continue}
+    if(NAME_RX.test(f.name))add(G.f,'ok',`Nom correct : ${esc(f.name)}`);
+    else add(G.f,'fail',`Nom à corriger : ${esc(f.name)}`,nameTips(f.name).map(esc).join(' · '),'name');
+    const mo=f.size<MO?Math.max(1,Math.round(f.size/1024))+' ko':fr(f.size/MO,1)+' Mo';
+    if(f.size>MAXW)add(G.f,'fail',`Fichier trop lourd : ${esc(f.name)} pèse ${mo}`,'Maximum : 5 Mo par fichier. Ce sont presque toujours les photos qui alourdissent le fichier.','weight');
+    else add(G.f,'ok',`Poids correct : ${mo}`,esc(f.name)+' · maximum 5 Mo');
+  }
+  if(!nat)add(G.f,'fail','Il manque le fichier du traitement de texte','Il faut rendre deux fichiers : le .odt, .docx ou .pages, et le .pdf.','native');
+  else if(ext(nat)==='doc')add(G.f,'fail','Le format .doc est trop ancien','Enregistre ton rapport en .docx (Word) ou en .odt (LibreOffice).','native');
+  if(!pdf)add(G.f,'fail','Il manque la version PDF','Il faut rendre deux fichiers : le fichier du logiciel et son export en PDF.','pdf');
+  if(nat&&pdf){const b=f=>f.name.replace(/\.[^.]*$/,'');
+    if(b(nat)===b(pdf))add(G.f,'ok','Les deux fichiers portent le même nom');
+    else add(G.f,'warn','Les deux fichiers n\'ont pas le même nom',`« ${esc(b(nat))} » et « ${esc(b(pdf))} » : seule l'extension doit changer.`,'name')}
+  for(const e of errs)add(G.f,'fail','Fichier illisible par l\'outil',esc(e),'');
+  if(nat&&ext(nat)==='pages')add(G.f,'info','Fichier Pages : la mise en forme est vérifiée sur ton PDF','L\'outil ne sait pas lire l\'intérieur d\'un fichier .pages. Les contrôles se font sur la version PDF.');
+
+  if(M){
+    const pr=M.paras;
+    // Début du rapport après la page de garde
+    let ce=pr.findIndex(p=>p.kind!=='toc'&&p.text.trim().length<60&&/remerci/.test(flat(p.text)));
+    const coverFound=ce>0;
+    if(ce<0){ce=pr.findIndex((p,i)=>i>=2&&p.kind==='heading'&&p.level>=1);if(ce<0)ce=Math.min(15,pr.length)}
+    const body=pr.map((p,i)=>({...p,i})).filter(p=>p.i>=ce&&p.kind==='body'&&p.ctx==='main'&&p.text.trim());
+    // Mise en page
+    const pg=M.pages.length?M.pages:[];
+    if(!pg.length)add(G.l,'na','Format de page non trouvé dans le fichier');
+    else{
+      const notA4=pg.filter(p=>!(p.w&&p.h&&Math.abs(Math.min(p.w,p.h)-21)<.15&&Math.abs(Math.max(p.w,p.h)-29.7)<.15));
+      const land=pg.filter(p=>p.w>p.h);
+      if(notA4.length){const p=notA4[0];add(G.l,'fail','Le format de page n\'est pas A4',`Format trouvé : ${fr(p.w,1)} × ${fr(p.h,1)} cm${Math.abs(p.w-21.59)<.1?' (format américain « Letter »)':''}. Attendu : 21 × 29,7 cm.`,'a4')}
+      else add(G.l,'ok','Format A4');
+      if(land.length)add(G.l,'fail','Au moins une page est en mode paysage','Tout le rapport doit être en mode portrait.','a4');
+      else add(G.l,'ok','Orientation portrait');
+      const bad=[];for(const p of pg)for(const[k,l]of[['mt','haut'],['mb','bas'],['ml','gauche'],['mr','droite']])if(p[k]==null||p[k]<1.95||p[k]>2.55)bad.push(`${l} : ${p[k]==null?'?':fr(p[k])+' cm'}`);
+      const p0=pg[0];
+      if(bad.length)add(G.l,'fail','Marges hors des limites',`${[...new Set(bad)].join(' · ')}. Attendu : entre 2 et 2,5 cm.`,'margins');
+      else add(G.l,'ok','Marges entre 2 et 2,5 cm',`Haut ${fr(p0.mt)} · bas ${fr(p0.mb)} · gauche ${fr(p0.ml)} · droite ${fr(p0.mr)} cm`);
+    }
+    if(M.pageNum)add(G.l,'ok','Les pages sont numérotées','Numéro de page trouvé dans l\'en-tête ou le pied de page. La page de garde peut rester sans numéro.');
+    else add(G.l,'fail','Pas de numéro de page','Aucun numéro de page automatique dans l\'en-tête ou le pied de page.','pagenum');
+    const nP=P?P.n:M.pageCount;
+    if(nP!=null){const src=P?'d\'après le PDF':'d\'après le fichier';
+      if(nP>=10)add(G.l,'ok',`${nP} pages`,`Minimum : 10 pages (${src}).`);else add(G.l,'fail',`Seulement ${nP} page${nP>1?'s':''}`,`Il en faut au moins 10 (${src}).`,'pages')}
+    // Texte
+    let tot=0,good=0;const bad={};
+    for(const p of body)for(const r of p.runs){const k=r.t.replace(/\s/g,'').length;if(!k)continue;tot+=k;
+      const f=(r.font||'').trim(),s=r.size?Math.round(r.size*2)/2:null;
+      if(/^arial$/i.test(f)&&s===12)good+=k;
+      else{const key=`${f||'police non précisée'} ${s?fr(s,1)+' pt':''}`.trim();(bad[key]??={n:0,ex:p.text})/**/;bad[key].n+=k}}
+    if(!tot)add(G.x,'na','Pas de texte de paragraphe trouvé');
+    else{const pct=good/tot,top=Object.entries(bad).sort((a,b)=>b[1].n-a[1].n).slice(0,3);
+      const det=top.map(([k,v])=>`${esc(k)} : ${Math.round(v.n/tot*100)} % du texte, par ex. <q>${esc(cut(v.ex))}</q>`).join('<br>');
+      const clone=top.some(([k])=>/liberation sans|arimo|helvetica/i.test(k))?'<br>Attention : Liberation Sans ou Helvetica ressemblent à Arial, mais ce n\'est pas Arial.':'';
+      if(pct>=.97)add(G.x,'ok','Police Arial, taille 12',`${Math.round(pct*100)} % du texte des paragraphes.`);
+      else add(G.x,pct>=.85?'warn':'fail',`${Math.round(pct*100)} % du texte seulement est en Arial 12`,det+clone,'font')}
+    const need=body.filter(p=>p.text.trim().length>=150),nj=need.filter(p=>p.align!=='justify');
+    if(!need.length)add(G.x,'na','Aucun long paragraphe trouvé pour contrôler la justification');
+    else if(!nj.length)add(G.x,'ok','Texte justifié',`${need.length} paragraphes contrôlés.`);
+    else add(G.x,nj.length/need.length<=.1?'warn':'fail',`${nj.length} paragraphe${nj.length>1?'s ne sont pas justifiés':' n\'est pas justifié'} sur ${need.length}`,nj.slice(0,3).map(p=>`<q>${esc(cut(p.text))}</q>`).join('<br>'),'justify');
+    // Consignes du modèle oubliées
+    const left=pr.filter(p=>/\[(a remplacer|a faire|annexes facultatives|si tu n'as pas|nom prenom|nom de l'entreprise|jour mois|3e…)/.test(flat(p.text)));
+    if(left.length)add(G.x,'fail',`${left.length} consigne${left.length>1?'s':''} du modèle ${left.length>1?'sont restées':'est restée'} dans le rapport`,left.slice(0,3).map(p=>`<q>${esc(cut(p.text))}</q>`).join('<br>'),'placeholders');
+    // Copier-coller depuis internet
+    const WEBF=/^(times new roman|georgia|verdana|tahoma|segoe ui|roboto|open sans|lato|montserrat|source sans pro|noto sans|noto serif|helvetica neue|-apple-system|system-ui|blinkmacsystemfont|inter|poppins|ubuntu|trebuchet ms|lucida grande|linux libertine|dejavu sans|nunito|raleway|merriweather|playfair display)$/i;
+    const WIKIC=/^(202122|0645AD|3366CC|0B0080|54595D|72777D|36C|0645AD)$/;
+    const suspects=[];
+    for(const p of pr.map((p,i)=>({...p,i}))){
+      if(p.i<ce||p.kind==='toc'||p.kind==='heading'||!p.text.trim())continue;
+      const t=p.text,strong=new Set(),weak=new Set();
+      if(/normal \(web\)|^html|^\s*z-/.test(p.style||''))strong.add('mise en forme de page web');
+      if(/\[\s*\d{1,3}\s*\]|\[ref\. necessaire\]|\[modifier|\[note \d|article detaille|↑/.test(flat(t)))strong.add('renvois du type [1] ou « modifier » de Wikipédia');
+      if(/https?:\/\/|www\./i.test(t)&&t.length>200)weak.add('adresse internet dans le paragraphe');
+      if(p.pbg)strong.add('fond coloré derrière le texte');
+      for(const r of p.runs){if(!r.t.trim())continue;
+        if(r.bg)strong.add('fond coloré derrière le texte');
+        if(r.color&&WIKIC.test(r.color))strong.add('couleurs de texte de Wikipédia');
+        else if(r.color&&!/^(000000|AUTO|000)$/.test(r.color)&&!r.link)weak.add('texte en couleur');
+        if(r.font&&WEBF.test(r.font.trim()))weak.add('police d\'un site internet ('+r.font.trim()+')');
+        if(r.link&&t.length>=150)weak.add('liens cliquables dans le paragraphe')}
+      if(strong.size||weak.size>=2)suspects.push({p,why:[...strong,...weak],strong:strong.size>0});
+    }
+    if(!suspects.length)add(G.x,'ok','Aucune trace de copier-coller depuis internet','L\'outil repère les traces de mise en forme laissées par un copier-coller. Un texte collé sans mise en forme ne laisse pas de trace : il reste interdit.');
+    else add(G.x,suspects.some(x=>x.strong)?'fail':'warn',`${suspects.length} paragraphe${suspects.length>1?'s semblent copiés-collés':' semble copié-collé'} depuis internet`,suspects.slice(0,4).map(x=>`<q>${esc(cut(x.p.text,50))}</q> — ${esc(x.why.join(', '))}`).join('<br>'),'paste');
+    // Titres
+    const H=pr.filter(p=>p.kind==='heading'&&p.text.trim());
+    const fake=body.filter(p=>{const t=p.text.trim();if(t.length>70)return false;let c=0,b=0,big=0;for(const r of p.runs){const k=r.t.replace(/\s/g,'').length;c+=k;if(r.bold)b+=k;if(r.size>13)big+=k}return c&&(b/c>.9||big/c>.9)&&SEC.some(s=>s.rx.test(flat(t)))});
+    if(H.length<3)add(G.s,'fail',H.length?`Seulement ${H.length} titre${H.length>1?'s utilisent':' utilise'} un style de titre`:'Aucun titre n\'utilise un style de titre',fake.length?`Titres écrits « à la main » trouvés : ${fake.slice(0,3).map(p=>`<q>${esc(cut(p.text,40))}</q>`).join(', ')}.`:'Tes titres doivent utiliser les styles Titre 1, Titre 2…','headings');
+    else{
+      const by={};for(const h of H){const r=[...h.runs].sort((a,b)=>b.t.length-a.t.length)[0];if(r&&r.size)(by[h.level]??=[]).push(r.size)}
+      const mode=a=>{const c={};let best=a[0];for(const v of a){c[v]=(c[v]||0)+1;if(c[v]>c[best])best=v}return best};
+      const lv=Object.keys(by).map(Number).sort((a,b)=>a-b),sz=lv.map(l=>mode(by[l]));
+      const lab=l=>l===0?'Titre principal':'Titre '+l;
+      const txt=lv.map((l,i)=>`${lab(l)} : ${fr(sz[i],1)} pt`).join(' · ');
+      const probs=[];for(let i=1;i<lv.length;i++)if(sz[i]>sz[i-1])probs.push(`${lab(lv[i])} est plus gros que ${lab(lv[i-1])}`);
+      const l1=lv.indexOf(1);if(l1>=0&&sz[l1]<=12)probs.push('tes titres principaux ne sont pas plus gros que le texte (12 pt)');
+      if(probs.length)add(G.s,'fail','La taille des titres ne suit pas leur importance',esc(probs.join(' ; '))+'.<br>'+txt,'headings');
+      else add(G.s,'ok','Titres hiérarchisés',`${H.length} titres avec un style de titre. ${txt}`);
+      if(fake.length)add(G.s,'warn',`${fake.length} titre${fake.length>1?'s semblent écrits':' semble écrit'} « à la main »`,fake.slice(0,3).map(p=>`<q>${esc(cut(p.text,40))}</q>`).join(', ')+' : applique-leur un style de titre pour qu\'ils apparaissent dans le sommaire.','headings')}
+    // Ordre et niveaux des titres
+    const HO=pr.map((p,i)=>({...p,i})).filter(p=>p.i>=ce&&p.kind==='heading'&&p.level>=1&&p.text.trim());
+    if(HO.length>=3){
+      const ROM={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};
+      const numOf=t=>{const m=t.trim().match(/^(?:partie\s+)?((?:\d+|[IVX]+)(?:\.\d+)*)\s*(?:[.:)\-–—]\s*|\s+)(?=\S)/i);if(!m)return null;
+        const a=m[1].split('.').map(x=>/^\d+$/.test(x)?+x:ROM[x.toUpperCase()]);return a.some(x=>!x)?null:a};
+      const pb=[],seen={},lastAt={},numAt={};let prev=null;
+      const q=h=>`« ${cut(h.text,35)} »`;
+      for(const h of HO){
+        if(!prev&&h.level>1)pb.push(`${q(h)} est un Titre ${h.level}, mais le premier titre après la page de garde doit être un Titre 1`);
+        if(prev&&h.level>prev.level+1)pb.push(`${q(h)} (Titre ${h.level}) suit directement ${q(prev)} (Titre ${prev.level}) : il manque un niveau`);
+        for(const k of Object.keys(lastAt))if(+k>=h.level){delete lastAt[k];delete numAt[k]}
+        let pl=0;for(const k of Object.keys(lastAt))if(+k<h.level&&+k>pl)pl=+k;
+        const parent=pl?lastAt[pl]:'racine',pnum=pl?numAt[pl]:null;
+        const a=/^\d{1,2}\s*(janv|fev|mars|avr|mai|juin|juil|aout|sept|oct|nov|dec)/.test(flat(h.text))?null:numOf(h.text);
+        if(a){
+          if(a.length>h.level)pb.push(`${q(h)} est numéroté comme une sous-partie, mais utilise le style Titre ${h.level}`);
+          if(a.length>1&&pnum&&pnum.length===a.length-1&&pnum.join('.')!==a.slice(0,-1).join('.'))pb.push(`${q(h)} est rangé sous un titre numéroté ${pnum.join('.')}`);
+          const key=parent+'|'+a.length,exp=(seen[key]||0)+1;
+          if(a[a.length-1]!==exp)pb.push(`${q(h)} : le numéro attendu à cet endroit est ${[...a.slice(0,-1),exp].join('.')}`);
+          seen[key]=a[a.length-1];numAt[h.level]=a;
+        }
+        lastAt[h.level]=h.i;prev=h;
+      }
+      if(pb.length)add(G.s,'fail','L\'ordre ou les niveaux des titres ne sont pas respectés',pb.slice(0,5).map(esc).join('<br>')+(pb.length>5?`<br>… et ${pb.length-5} autre${pb.length>6?'s':''}.`:''),'order');
+      else add(G.s,'ok','Titres dans le bon ordre','Aucun niveau sauté, et les numéros de titres se suivent.');
+    }
+    // Plan
+    const isTitleLike=p=>p.kind==='heading'||(p.kind!=='toc'&&p.ctx==='main'&&p.text.trim().length<=60&&!/(\.{3,}|\s)\d+\s*$/.test(p.text.trim()));
+    const pos=SEC.map(s=>{let i=pr.findIndex((p,j)=>j>=ce-1&&p.kind==='heading'&&s.rx.test(flat(p.text)));
+      if(i<0)i=pr.findIndex((p,j)=>j>=ce-1&&isTitleLike(p)&&s.rx.test(flat(p.text)));
+      if(i<0&&s.k==='Sommaire')i=pr.findIndex(p=>/^\s*(sommaire|table des matieres)\s*$/.test(flat(p.text)));
+      return{...s,i}});
+    // Les trois parties du corps reconnues aussi par leur place entre l'introduction et la conclusion
+    const iIn=pos[2].i,iCo=pos.find(s=>s.k==='Conclusion').i,byPos=[];
+    if(iIn>=0&&iCo>iIn){const mid=pr.map((p,i)=>({p,i})).filter(x=>x.i>iIn&&x.i<iCo&&x.p.kind==='heading'&&x.p.level===1).map(x=>x.i);
+      if(mid.length===3)for(let k=0;k<3;k++)if(pos[3+k].i<0&&!pos.some(s=>s.i===mid[k])){pos[3+k].i=mid[k];byPos.push(`${pos[3+k].k} : « ${cut(pr[mid[k]].text,40)} »`)}}
+    const miss=pos.filter(s=>!s.opt&&s.i<0),found=pos.filter(s=>s.i>=0);
+    const order=found.every((s,j)=>!j||s.i>found[j-1].i);
+    if(miss.length)add(G.s,'fail',`Partie${miss.length>1?'s':''} introuvable${miss.length>1?'s':''} : ${miss.map(s=>s.k).join(', ')}`,'L\'outil cherche un titre contenant le nom de chaque partie.','structure');
+    else if(!order)add(G.s,'warn','Les parties ne sont pas dans l\'ordre demandé','Ordre trouvé : '+[...found].sort((a,b)=>a.i-b.i).map(s=>esc(s.k)).join(' → '),'structure');
+    else add(G.s,'ok','Toutes les parties sont là, dans l\'ordre',found.map(s=>esc(s.k)).join(' → ')+(byPos.length?'<br>Reconnues par leur place dans le rapport : '+byPos.map(esc).join(' · '):''));
+    const lx=pos.find(s=>s.k==='Lexique');
+    add(G.s,lx.i>=0?'ok':'info',lx.i>=0?'Lexique présent (bonus)':'Pas de lexique','Le lexique est facultatif, mais il peut rapporter des points de bonus s\'il est utile.');
+    const an=pos.find(s=>s.k==='Annexe');
+    if(an.i>=0){const after=pr.slice(an.i).map(p=>p.text).join(' '),img=M.imgPos.some(i=>i>=an.i);
+      if(/evaluation/.test(flat(after))||img)add(G.s,'ok','Annexe avec un document',img?'Une image (le scan de la fiche d\'évaluation ?) est bien présente après le titre « Annexe ».':'La fiche d\'évaluation est mentionnée.');
+      else add(G.s,'warn','Annexe vide ?','Aucune image ni mention de la fiche d\'évaluation après le titre « Annexe ».','annex')}
+    // Remerciements sur une autre page que la page de garde
+    if(coverFound){
+      let sep=null,how='';
+      if(P&&P.texts&&P.texts.length){const rp=P.texts.findIndex(t=>/remerciements/.test(flat(t)));if(rp>=0){sep=rp>0;how='d\'après le PDF'}}
+      if(sep===null){sep=pr.slice(1,ce+1).some(p=>p.before)||pr.slice(0,ce).some(p=>p.inside);how='d\'après le fichier'}
+      if(sep)add(G.c,'ok','Remerciements sur une page à part',`Ils ne sont pas sur la page de garde (${how}).`);
+      else add(G.c,'fail','Les remerciements sont sur la page de garde',`Aucun saut de page entre la page de garde et les remerciements (${how}).`,'break');
+    }
+    // Page de garde
+    const cv=flat(pr.slice(0,ce).map(p=>p.text).join(' ')),cvImg=M.imgPos.filter(i=>i<ce).length;
+    const parts=(nat?nat.name.replace(/\.[^.]*$/,''):'').split('_');
+    const want=[['le titre « Stage d\'observation »',/stage d'observation/.test(cv)],['ta classe',/3\s?e\s?\d|3\s?eme|troisieme/.test(cv)],['le nom du collège',/notre[- ]dame|college/.test(cv)],['les dates du stage',/\d{1,2}\s*(au|-|–|\/)\s*\d|janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre/.test(cv)],['une illustration',cvImg>0]];
+    if(parts.length===4){want.push(['ton NOM',cv.includes(flat(parts[1]))]);want.push(['ton Prénom',cv.includes(flat(parts[2]))])}
+    const no=want.filter(w=>!w[1]).map(w=>w[0]);
+    if(!coverFound)add(G.c,'warn','Page de garde : à vérifier toi-même','L\'outil n\'a pas trouvé le titre « Remerciements » qui marque la fin de la page de garde.','cover');
+    else if(!no.length)add(G.c,'ok','Page de garde complète','Titre, classe, collège, dates, illustration'+(parts.length===4?', NOM et Prénom.':'.'));
+    else add(G.c,no.length>2?'fail':'warn',`Page de garde : il manque peut-être ${no.join(', ')}`,'Vérifie sur ta page de garde.','cover');
+    const som=pos.find(s=>s.k==='Sommaire');
+    if(M.toc)add(G.c,'ok','Sommaire automatique','Pense à le mettre à jour juste avant d\'exporter le PDF.');
+    else if(som.i>=0)add(G.c,'warn','Sommaire écrit à la main','Il est autorisé s\'il donne les titres et les numéros de page, mais un sommaire automatique se met à jour tout seul.','toc');
+    else add(G.c,'fail','Pas de sommaire','Le sommaire est attendu en page 3, avec les titres et leurs numéros de page.','toc');
+    // Illustrations
+    const nImg=M.imgPos.filter(i=>i>=ce).length;
+    const caps=pr.map((p,i)=>({...p,i})).filter(p=>p.i>=ce&&p.kind!=='toc'&&p.text.trim()&&(p.kind==='caption'||(p.text.trim().length<200&&CAP_RX.test(p.text.trim()))));
+    if(!nImg)add(G.i,'warn','Aucune illustration après la page de garde','Le logo, l\'organigramme ou le plan de situation de l\'entreprise sont attendus dans la partie 1.');
+    else{
+      if(!caps.length)add(G.i,'fail',`${nImg} illustration${nImg>1?'s':''}, aucune légende`,'Chaque visuel doit avoir une légende numérotée.','captions');
+      else if(caps.length<nImg)add(G.i,'warn',`${nImg} illustrations pour ${caps.length} légende${caps.length>1?'s':''}`,'Il manque peut-être des légendes (le scan de l\'annexe peut en avoir une aussi).','captions');
+      else add(G.i,'ok',`${nImg} illustration${nImg>1?'s':''}, ${caps.length} légende${caps.length>1?'s':''}`);
+      const unnum=caps.filter(c=>!/\d/.test(c.text.slice(0,30)));
+      if(unnum.length)add(G.i,'warn',`${unnum.length} légende${unnum.length>1?'s ne sont pas numérotées':' n\'est pas numérotée'}`,unnum.slice(0,3).map(c=>`<q>${esc(cut(c.text,40))}</q>`).join(', '),'captions');
+      else if(caps.length)add(G.i,'ok','Légendes numérotées');
+      const other=pr.filter(p=>p.kind!=='caption'&&p.kind!=='toc'&&!CAP_RX.test(p.text.trim())).map(p=>p.text).join(' ');
+      const unref=[];
+      for(const c of caps){const m=c.text.trim().match(/^(\S+?)\.?\s*(?:n[°o]\.?\s*)?(\d+)/i);if(!m)continue;
+        const rx=new RegExp('(fig(?:ure)?s?|illustrations?|images?|photos?|photographies?|documents?|docs?|sch[ée]mas?|graphiques?|annexes?|'+escRe(m[1])+')\\.?\\s*(?:n[°o]\\.?\\s*)?'+m[2]+'(?!\\d)','i');
+        if(!rx.test(other))unref.push(m[1]+' '+m[2])}
+      if(unref.length)add(G.i,'warn',`${unref.length} visuel${unref.length>1?'s ne sont':' n\'est'} jamais cité${unref.length>1?'s':''} dans le texte`,esc(unref.slice(0,6).join(', ')),'refs');
+      else if(caps.length)add(G.i,'ok','Chaque visuel est cité dans le texte');
+      if(nImg>10){if(M.illus)add(G.i,'ok','Table des illustrations présente',`${nImg} illustrations : elle est obligatoire au-delà de 10.`);
+        else add(G.i,'fail','Il manque la table des illustrations',`Ton rapport a ${nImg} illustrations : au-delà de 10, elle est obligatoire.`,'illus')}
+    }
+  }
+  if(P){
+    const bad=P.sizes.map((s,i)=>({...s,i:i+1})).filter(s=>!(Math.abs(s.w-595.3)<4&&Math.abs(s.h-841.9)<4));
+    if(bad.length)add(G.p,'fail',`${bad.length} page${bad.length>1?'s ne sont':' n\'est'} pas en A4 portrait`,'Pages '+bad.slice(0,8).map(b=>b.i).join(', ')+'.','a4');
+    else add(G.p,'ok','Toutes les pages sont en A4 portrait',`${P.n} pages.`);
+    if(!M&&P.texts&&P.texts.length){const rp=P.texts.findIndex(t=>/remerciements/.test(flat(t)));
+      if(rp===0)add(G.p,'fail','Les remerciements sont sur la page de garde','Les remerciements doivent commencer sur la page 2.','break');
+      else if(rp>0)add(G.p,'ok','Remerciements sur une page à part');}
+    if(!M){if(P.n>=10)add(G.p,'ok',`${P.n} pages`,'Minimum : 10 pages.');else add(G.p,'fail',`Seulement ${P.n} page${P.n>1?'s':''}`,'Il en faut au moins 10.','pages')}
+    if(P.n>1){const has=P.nums.slice(1).filter(v=>v!=null).length,r=has/(P.n-1);
+      if(r>=.8)add(G.p,'ok','Numéros de page visibles dans le PDF','La page de garde peut rester sans numéro.');
+      else add(G.p,M&&M.pageNum?'warn':'fail','Numéros de page absents du PDF',`Numéro trouvé sur ${has} des ${P.n-1} pages qui suivent la page de garde.${M&&M.pageNum?' Ils existent dans ton fichier : ré-exporte le PDF.':''}`,'pagenum')}
+    if(P.fonts&&P.tot){const top=Object.entries(P.fonts).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${esc(k)} (${Math.round(v/P.tot*100)} %)`).join(' · ');
+      const pa=P.arial/P.tot,p12=P.sz12/P.tot;
+      if(pa>=.75&&p12>=.5)add(G.p,'ok','Le PDF est surtout écrit en Arial 12',`Polices du PDF : ${top}`);
+      else add(G.p,M?'info':'warn',`Arial : ${Math.round(pa*100)} % du texte du PDF, taille 12 : ${Math.round(p12*100)} %`,`Polices du PDF : ${top}. Les titres et légendes comptent aussi, d'où un pourcentage plus bas.`,M?'':'font')}
+  }
+  return out;
+}
+
+/* ---------- Affichage ---------- */
+const ICON={ok:'✓',warn:'!',fail:'✕',info:'i',na:'–'};
+const MANUAL=['Les remerciements citent les bonnes personnes : celle qui t\'a aidé à trouver le stage, ton responsable, les professionnels rencontrés, la personne qui a relu.','Le corps du rapport fait au moins 4 pages : 1 page sur l\'entreprise, 1 page sur le métier, 2 pages sur le déroulement.','Le déroulement est rédigé en paragraphes construits, pas en simple liste d\'actions.','Les illustrations sont utiles, de taille raisonnable et nettes.','Le scan de la fiche d\'évaluation est lisible et signé.','J\'ai relu l\'orthographe, et mon maître de stage a relu les informations sur l\'entreprise.','Je dépose les deux fichiers sur École Directe, espace « 2026-2027 Dépôt rapports de stage », avant le jeudi 18 février 2027 (28 janvier 2027 pour le stage en Gendarmerie).'];
+function render(res,names,demo){
+  const c={ok:0,warn:0,fail:0};for(const r of res)if(c[r.s]!==undefined)c[r.s]++;
+  const head=c.fail?'Il reste des points à corriger':c.warn?'Presque prêt : quelques points à vérifier':'Tout est conforme pour les points vérifiés';
+  const groups=[...new Set(res.map(r=>r.g))];
+  $('#out').innerHTML=`
+  <div class="sum"><div><h2>${head}</h2><div class="files">${names.map(esc).join(' · ')}</div>${demo?'<div class="demo" style="margin-top:8px">Exemple fictif : le rapport de Léa MARTIN, inventé pour montrer l\'outil.</div>':''}</div>
+  <div class="pills"><span class="pill ok">${c.ok} conforme${c.ok>1?'s':''}</span><span class="pill warn">${c.warn} à vérifier</span><span class="pill fail">${c.fail} à corriger</span></div></div>
+  ${groups.map(g=>`<div class="grp"><h3>${g}</h3><ul>${res.filter(r=>r.g===g).sort((a,b)=>'failwarninfooknna'.indexOf(a.s)-'failwarninfooknna'.indexOf(b.s)).map(r=>`
+    <li class="it ${r.s}"><span class="ic" aria-label="${r.s}">${ICON[r.s]}</span><div><b class="t">${r.t}</b>${r.d?`<div class="d">${r.d}</div>`:''}</div>
+    ${r.fix&&FIX[r.fix]&&r.s!=='ok'?`<details><summary>Comment corriger</summary>${FIX[r.fix]}</details>`:''}</li>`).join('')}</ul></div>`).join('')}
+  <div class="grp manual"><h3>À vérifier toi-même (l'outil ne peut pas le faire)</h3><ul>${MANUAL.map((m,i)=>`<li><input type="checkbox" id="m${i}"><label for="m${i}">${esc(m)}</label></li>`).join('')}</ul></div>
+  <p class="note">L'outil lit la structure de ton fichier : il peut se tromper dans des cas particuliers. En cas de doute, c'est le livret de consignes qui fait foi.</p>
+  <div class="bar"><button type="button" id="again">Vérifier d'autres fichiers</button></div>`;
+  $('#again').onclick=()=>{$('#out').innerHTML='';$('#status').textContent='';$('#pick').value='';$('#drop').scrollIntoView({behavior:'smooth'})};
+  $('#out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function run(list){
+  const files=[...list].map(f=>({name:f.name.normalize('NFC'),size:f.size,raw:f}));
+  if(!files.length)return;
+  const st=$('#status');let M=null,P=null;const errs=[];
+  for(const f of files){
+    const e=(f.name.match(/\.([^.]+)$/)||['',''])[1].toLowerCase();
+    try{
+      if(e==='docx'||e==='odt'){st.textContent=`Lecture de ${f.name}…`;if(!window.JSZip)throw new Error('La bibliothèque de lecture n\'a pas pu se charger (connexion internet ?).');
+        const z=await JSZip.loadAsync(await f.raw.arrayBuffer());M=e==='docx'?await parseDocx(z):await parseOdt(z)}
+      else if(e==='pdf'){st.textContent=`Lecture du PDF ${f.name}…`;P=await parsePdf(new Uint8Array(await f.raw.arrayBuffer()))}
+    }catch(err){console.error(err);errs.push(`${f.name} : ${err.message||'lecture impossible'}`)}
+  }
+  st.textContent=errs.length?'Attention : '+errs.join(' · '):'';
+  render(evaluate(files,M,P,errs),files.map(f=>f.name),false);
+}
+
+/* ---------- Exemple ---------- */
+function demo(){
+  const L='Pendant ma semaine de stage, j\'ai suivi le travail quotidien de l\'équipe et j\'ai découvert les différentes étapes de la préparation des commandes, du contrôle jusqu\'à l\'expédition des colis.';
+  const P=(t,k='body',o={})=>({text:t,kind:k,ctx:'main',level:o.level??null,align:o.align??'justify',images:0,runs:[{t,font:o.font??'Arial',size:o.size??12,bold:o.bold??false}]});
+  const h=(t,l)=>P(t,'heading',{level:l,size:l===1?16:14,bold:true,align:'left'});
+  const paras=[P('Stage d\'observation','heading',{level:0,size:28,align:'center'}),P('Léa MARTIN – 3e2',undefined,{align:'center'}),P('Collège Notre-Dame',undefined,{align:'center'}),P('Du 14 au 18 décembre 2026',undefined,{align:'center'}),
+    h('Remerciements',1),P(L),P('Sommaire','body',{bold:true,size:16,align:'left'}),P('Introduction ............ 4','body',{align:'left'}),h('Introduction',1),P(L),
+    h('Partie 1 : présentation de l\'entreprise',1),P(L),P('Figure 1 : le logo de l\'entreprise','caption'),P(L+' La figure 1 montre le logo.'),
+    h('Partie 2 : présentation du métier',1),P(L,'body',{font:'Calibri',size:11}),P(L,'body',{align:'left'}),
+    h('Partie 3 : déroulement du stage',1),h('Lundi',2),P(L),P('Figure 2 : l\'entrepôt','caption'),P(L,'body',{font:'Calibri',size:11}),
+    h('Conclusion',1),P(L),h('Annexe',1),P('Fiche d\'évaluation')];
+  const M={format:'docx',pages:[{w:21,h:29.7,mt:2,mb:2,ml:2,mr:2}],paras,imgPos:[1,12,12,18,19,23],pageNum:false,toc:false,illus:false,pageCount:11};
+  const files=[{name:'3e2_martin_Léa_rapport de stage.docx',size:7.3*MO}];
+  render(evaluate(files,M,null),files.map(f=>f.name),true);
+}
+
+const drop=$('#drop'),pick=$('#pick');
+pick.addEventListener('change',()=>run(pick.files));
+for(const ev of['dragenter','dragover'])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')});
+for(const ev of['dragleave','drop'])drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')});
+drop.addEventListener('drop',e=>run(e.dataTransfer.files));
+$('#demo').onclick=demo;
+
+/* ---------- Téléchargement des modèles ---------- */
+(async()=>{
+  if(!window.claude||typeof window.claude.use!=='function')return;
+  let dl=null;try{dl=await window.claude.use('downloads')}catch(e){}
+  const msg=$('#dlmsg');
+  for(const a of document.querySelectorAll('a.dl'))a.addEventListener('click',async e=>{
+    e.preventDefault();
+    if(!dl){msg.textContent='Les modèles se téléchargent depuis la version en ligne de l\'outil, sur le site de la classe.';return}
+    try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw new Error();const data=new Uint8Array(await r.arrayBuffer());
+      await dl.save({filename:a.getAttribute('href').split('/').pop(),data});msg.textContent=''}
+    catch(err){const c=err&&err.code;
+      msg.textContent=c==='declined'?'':c==='rejected_extension'||c==='extension_not_enabled'?'Ce format ne peut pas être téléchargé depuis cette fenêtre (il le sera depuis le site de la classe). Le modèle Pages (.docx) s\'ouvre aussi dans Word et LibreOffice.':c==='rate_limited'?'Un téléchargement est déjà en cours : réessaie dans un instant.':'Le téléchargement n\'a pas abouti.'}
+  });
+})();
+}
+</script>
+</body>
+</html>
